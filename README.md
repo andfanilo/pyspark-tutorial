@@ -10,7 +10,7 @@ Inside each notebook, we have documented a number of questions and unimplemented
 
 ## Setup
 
-Follow the [Spark tutorial setup](https://andfanilo.github.io/lyon2/spark/). It shows how to install Java 17 or 21 and set `JAVA_HOME`, install the environment with `uv sync`, and open the notebooks in JupyterLab or VS Code.
+Follow the [Spark tutorial setup](https://andfanilo.com/lyon2/spark/). It shows how to install Java 17 or 21 and set `JAVA_HOME`, install the environment with `uv sync`, and open the notebooks in JupyterLab or VS Code.
 
 In short, once Java is installed:
 
