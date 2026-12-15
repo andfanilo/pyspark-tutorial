@@ -2,7 +2,7 @@
 
 Local PySpark medallion pipeline project for **Lyon 2 Master 2 SISE — TD 2 (Spark)**, built as a plain Python `uv` project with `pytest` for VS Code.
 
-Follow the full lab instructions in the [Spark tutorial](https://andfanilo.github.io/lyon2/spark/).
+Follow the full lab instructions in the [Spark tutorial](https://andfanilo.com/lyon2/spark/).
 
 ## Prerequisites
 
