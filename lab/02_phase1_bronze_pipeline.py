@@ -135,7 +135,9 @@ def main() -> None:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
     setup = importlib.import_module("00_spark_setup")
 
-    parser = argparse.ArgumentParser(description="Exécute le pipeline RDD Phase 1 Bronze.")
+    parser = argparse.ArgumentParser(
+        description="Exécute le pipeline RDD Phase 1 Bronze."
+    )
     parser.add_argument(
         "--dataset",
         choices=("sample", "big"),

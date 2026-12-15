@@ -78,7 +78,9 @@ def _step3_clean_and_enrich_clickstream(
     event_type, product_id, category_name, department_name, customer_country,
     loyalty_tier``.
     """
-    raise NotImplementedError("À FAIRE : implémenter _step3_clean_and_enrich_clickstream")
+    raise NotImplementedError(
+        "À FAIRE : implémenter _step3_clean_and_enrich_clickstream"
+    )
 
 
 def _step4_clean_and_enrich_orders(
@@ -131,7 +133,9 @@ def main() -> None:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
     setup = importlib.import_module("00_spark_setup")
 
-    parser = argparse.ArgumentParser(description="Exécute le pipeline SparkSQL Phase 2 Silver.")
+    parser = argparse.ArgumentParser(
+        description="Exécute le pipeline SparkSQL Phase 2 Silver."
+    )
     parser.add_argument(
         "--dataset",
         choices=("sample", "big"),

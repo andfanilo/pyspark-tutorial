@@ -19,9 +19,18 @@ def test_step1_classify_path(load_lab) -> None:
     """Test unitaire Étape 1 : correspondance des chemins URL vers (event_type, product_id)."""
     mod = load_lab("02_phase1_bronze_pipeline")
     assert mod._step1_classify_path("/departments") == ("department_list", None)
-    assert mod._step1_classify_path("/department/fitness/categories") == ("category_browse", None)
-    assert mod._step1_classify_path("/department/fitness/products") == ("category_browse", None)
-    assert mod._step1_classify_path("/categories/basketball/products") == ("category_browse", None)
+    assert mod._step1_classify_path("/department/fitness/categories") == (
+        "category_browse",
+        None,
+    )
+    assert mod._step1_classify_path("/department/fitness/products") == (
+        "category_browse",
+        None,
+    )
+    assert mod._step1_classify_path("/categories/basketball/products") == (
+        "category_browse",
+        None,
+    )
     assert mod._step1_classify_path("/product/245") == ("product_view", 245)
     assert mod._step1_classify_path("/add_to_cart/42") == ("add_to_cart", 42)
     assert mod._step1_classify_path("/checkout") == ("checkout", None)
@@ -138,15 +147,21 @@ def test_pipeline_build_bronze_clickstream_sample(
     assert metrics["malformed_rows"] > 0
     assert metrics["valid_rows"] + metrics["malformed_rows"] == metrics["total_lines"]
 
-    assert list(bronze_dir.glob("*.parquet")), "Les fichiers Parquet Bronze doivent être écrits"
-    assert list(quarantine_dir.glob("*.parquet")), "Les fichiers Parquet de quarantaine doivent être écrits"
+    assert list(bronze_dir.glob("*.parquet")), (
+        "Les fichiers Parquet Bronze doivent être écrits"
+    )
+    assert list(quarantine_dir.glob("*.parquet")), (
+        "Les fichiers Parquet de quarantaine doivent être écrits"
+    )
 
     bronze_df = spark.read.parquet(str(bronze_dir))
     expected_cols = [field.name for field in mod.BRONZE_SCHEMA.fields]
     assert bronze_df.columns == expected_cols
     assert bronze_df.count() == metrics["valid_rows"]
 
-    event_types = {r["event_type"] for r in bronze_df.select("event_type").distinct().collect()}
+    event_types = {
+        r["event_type"] for r in bronze_df.select("event_type").distinct().collect()
+    }
     assert {
         "product_view",
         "add_to_cart",

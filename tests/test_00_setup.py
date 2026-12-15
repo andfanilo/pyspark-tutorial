@@ -77,7 +77,9 @@ def test_sparksql_and_plain_parquet_roundtrip(
 
     parquet_dir = tmp_path / "plain_parquet"
     agg.write.mode("overwrite").parquet(str(parquet_dir))
-    assert list(parquet_dir.glob("*.parquet")), "Au moins un fichier .parquet est attendu"
+    assert list(parquet_dir.glob("*.parquet")), (
+        "Au moins un fichier .parquet est attendu"
+    )
 
     reloaded = spark.read.parquet(str(parquet_dir)).orderBy("dept").collect()
     assert [(r["dept"], r["total"]) for r in reloaded] == [
@@ -95,7 +97,9 @@ def test_sample_dataset_files_present(sample_data_dir: Path) -> None:
     """Les fichiers d'échantillon et la grande archive zip sont présents dans data/."""
     for filename in spark_setup.EXPECTED_DATA_FILES:
         path = sample_data_dir / filename
-        assert path.is_file() and path.stat().st_size > 0, f"Fichier manquant ou vide : {path}"
+        assert path.is_file() and path.stat().st_size > 0, (
+            f"Fichier manquant ou vide : {path}"
+        )
     assert spark_setup.BIG_DATA_ZIP.is_file()
     assert spark_setup.BIG_DATA_ZIP.stat().st_size < 100 * 1024 * 1024
 
@@ -109,8 +113,12 @@ def test_playground_notebooks_valid_and_clean() -> None:
         nb_path = nb_dir / filename
         assert nb_path.is_file(), f"Notebook bac à sable manquant : {nb_path}"
         raw_text = nb_path.read_text(encoding="utf-8")
-        assert "nbgrader" not in raw_text.lower(), f"Métadonnées nbgrader détectées dans {filename}"
-        assert ".toPandas(" not in raw_text, f"Appel interdit .toPandas() détecté dans {filename}"
+        assert "nbgrader" not in raw_text.lower(), (
+            f"Métadonnées nbgrader détectées dans {filename}"
+        )
+        assert ".toPandas(" not in raw_text, (
+            f"Appel interdit .toPandas() détecté dans {filename}"
+        )
 
         data = json.loads(raw_text)
         assert data.get("nbformat") == 4

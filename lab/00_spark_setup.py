@@ -165,7 +165,11 @@ def resolve_java_home() -> str:
         if major is not None:
             rejected.append(f"{candidate} (Java {major})")
 
-    details = f" JDK non pris en charge détecté(s) : {', '.join(rejected)}." if rejected else ""
+    details = (
+        f" JDK non pris en charge détecté(s) : {', '.join(rejected)}."
+        if rejected
+        else ""
+    )
     raise RuntimeError(
         "Aucun JDK Java 17 ou 21 compatible trouvé."
         f"{details}\n"
@@ -261,7 +265,10 @@ def get_spark(
         .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "2g"))
     )
 
-    if sys.platform == "win32" and os.environ.get("SPARK_DISABLE_WIN_SAFE_FS", "0") != "1":
+    if (
+        sys.platform == "win32"
+        and os.environ.get("SPARK_DISABLE_WIN_SAFE_FS", "0") != "1"
+    ):
         if not WIN_SAFE_FS_JAR.is_file():
             raise FileNotFoundError(
                 f"JAR Hadoop Windows introuvable à {WIN_SAFE_FS_JAR}. "
@@ -322,7 +329,9 @@ def extract_big_dataset(
 
     zip_path = Path(zip_path)
     if not zip_path.is_file():
-        raise FileNotFoundError(f"Archive du grand jeu de données introuvable : {zip_path}")
+        raise FileNotFoundError(
+            f"Archive du grand jeu de données introuvable : {zip_path}"
+        )
 
     dest_dir.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(zip_path, "r") as zf:
@@ -336,7 +345,9 @@ def resolve_dataset_dir(dataset: str) -> Path:
         return SAMPLE_DATA_DIR
     if dataset == "big":
         return extract_big_dataset()
-    raise ValueError(f"Jeu de données non pris en charge '{dataset}'. Attendu : 'sample' ou 'big'.")
+    raise ValueError(
+        f"Jeu de données non pris en charge '{dataset}'. Attendu : 'sample' ou 'big'."
+    )
 
 
 def worker_serialization_probe(item: str) -> tuple[str, int]:

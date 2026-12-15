@@ -127,7 +127,9 @@ def main() -> None:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
     setup = importlib.import_module("00_spark_setup")
 
-    parser = argparse.ArgumentParser(description="Exécute le pipeline Datamart & ML Phase 3 Gold.")
+    parser = argparse.ArgumentParser(
+        description="Exécute le pipeline Datamart & ML Phase 3 Gold."
+    )
     parser.add_argument(
         "--dataset",
         choices=("sample", "big"),

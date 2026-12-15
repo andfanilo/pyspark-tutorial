@@ -70,7 +70,9 @@ def test_challenge_compare_ml_models(
         assert 0.0 <= float(item["accuracy"]) <= 1.0
 
     comp_dir = out_dir / "model_comparison"
-    assert list(comp_dir.glob("*.parquet")), "Le Parquet model_comparison doit être écrit"
+    assert list(comp_dir.glob("*.parquet")), (
+        "Le Parquet model_comparison doit être écrit"
+    )
     comp_df = spark.read.parquet(str(comp_dir))
     assert set(comp_df.columns) == {"model_name", "roc_auc", "pr_auc", "accuracy"}
     assert comp_df.count() == 2

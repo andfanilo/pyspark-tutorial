@@ -28,7 +28,12 @@ def test_warmup_daily_sales_summary(spark: SparkSession, load_lab) -> None:
         schema=schema,
     )
     res = mod.daily_sales_summary(df)
-    assert res.columns == ["order_date", "total_orders", "total_revenue", "avg_order_value"]
+    assert res.columns == [
+        "order_date",
+        "total_orders",
+        "total_revenue",
+        "avg_order_value",
+    ]
     rows = [
         (r["order_date"], r["total_orders"], r["total_revenue"], r["avg_order_value"])
         for r in res.collect()
