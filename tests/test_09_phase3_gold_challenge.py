@@ -1,4 +1,4 @@
-"""Phase 3 (Gold — Datamart & ML) Step 3 tests for lab/09_phase3_gold_challenge.py."""
+"""Tests Phase 3 (Gold — Datamart & ML) Étape 3 pour lab/09_phase3_gold_challenge.py."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def test_challenge_engineer_behavioral_features(spark: SparkSession, load_lab) -
     df = spark.createDataFrame(
         [
             ("C1", 20, 10, 4, 2, 1),
-            ("C2", 0, 0, 0, 0, 0),  # safe divide-by-zero must return 0.0
+            ("C2", 0, 0, 0, 0, 0),  # division par zéro sécurisée -> doit retourner 0.0
         ],
         schema=schema,
     )
@@ -49,7 +49,7 @@ def test_challenge_compare_ml_models(
     gold_dir, _ = sample_cache.ensure_gold()
     out_dir = tmp_path / "gold_compare"
 
-    # Drop order-derived columns to enforce zero target leakage structurally
+    # Suppression des colonnes de commandes pour empêcher structurellement toute fuite de cible
     c360_df = spark.read.parquet(str(gold_dir / "dm_customer_360")).drop(
         "completed_orders",
         "total_spend",
@@ -70,7 +70,7 @@ def test_challenge_compare_ml_models(
         assert 0.0 <= float(item["accuracy"]) <= 1.0
 
     comp_dir = out_dir / "model_comparison"
-    assert list(comp_dir.glob("*.parquet")), "model_comparison Parquet must be written"
+    assert list(comp_dir.glob("*.parquet")), "Le Parquet model_comparison doit être écrit"
     comp_df = spark.read.parquet(str(comp_dir))
     assert set(comp_df.columns) == {"model_name", "roc_auc", "pr_auc", "accuracy"}
     assert comp_df.count() == 2

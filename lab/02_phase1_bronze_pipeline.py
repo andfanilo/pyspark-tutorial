@@ -1,9 +1,9 @@
-"""Phase 1 (Bronze — RDD) — Step 2: Raw access log ingestion to Bronze Parquet.
+"""Phase 1 (Bronze — RDD) — Étape 2 : Ingestion des logs bruts vers Bronze Parquet.
 
-Implement the four private helpers ``_step1``..``_step4`` one by one (testing
-each with ``uv run pytest tests/test_02_phase1_bronze_pipeline.py -k step1``
-through ``step4``), then wire them together inside
-:func:`build_bronze_clickstream`.
+Implémentez d'abord les quatre fonctions auxiliaires privées ``_step1``..``_step4``
+une par une (en testant chacune avec
+``uv run pytest tests/test_02_phase1_bronze_pipeline.py -k step1`` jusqu'à ``step4``),
+puis assemblez-les dans :func:`build_bronze_clickstream`.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pyspark import RDD
 from pyspark.sql import SparkSession
 from pyspark.sql.types import IntegerType, StringType, StructField, StructType
 
-# Apache Combined Log Format with customer_id (or '-') in the 3rd field:
+# Format Apache Combined Log avec customer_id (ou '-') dans le 3e champ :
 # 192.168.14.88 - C00042 [15/Jan/2026:14:22:09 +0000] "GET /product/245 HTTP/1.1" 200 1420 "-" "Mozilla/5.0 ..."
 LOG_PATTERN: re.Pattern[str] = re.compile(
     r"^(?P<ip>\d{1,3}(?:\.\d{1,3}){3})\s+"
@@ -51,48 +51,48 @@ BRONZE_SCHEMA: StructType = StructType(
 
 
 def _step1_classify_path(path: str) -> tuple[str, int | None]:
-    """Step 1: Map a URL ``path`` to ``(event_type, product_id)``.
+    """Étape 1 : Associe un chemin URL ``path`` à ``(event_type, product_id)``.
 
-    Route rules:
+    Règles de routage :
     - ``/departments`` -> ``("department_list", None)``
     - ``/department/{dept}/categories``, ``/department/{dept}/products``,
       ``/categories/{cat}/products`` -> ``("category_browse", None)``
     - ``/product/{id}`` -> ``("product_view", int(id))``
     - ``/add_to_cart/{id}`` -> ``("add_to_cart", int(id))``
     - ``/checkout`` -> ``("checkout", None)``
-    - ``/login`` or ``/logout`` -> ``("auth", None)``
+    - ``/login`` ou ``/logout`` -> ``("auth", None)``
     - ``/support`` -> ``("support", None)``
-    - anything else -> ``("other", None)``
+    - tout autre chemin -> ``("other", None)``
     """
-    raise NotImplementedError("TODO: implement _step1_classify_path")
+    raise NotImplementedError("À FAIRE : implémenter _step1_classify_path")
 
 
 def _step2_parse_log_line(line: str) -> dict[str, Any] | None:
-    """Step 2: Parse one Apache Combined Log line into a Bronze record dict.
+    """Étape 2 : Parse une ligne Apache Combined Log en dictionnaire Bronze.
 
-    Returns ``None`` if ``line`` is empty or does not match :data:`LOG_PATTERN`.
-    Maps ``"-"`` in ``customer_id`` to ``None``, ``"-"`` in ``bytes_sent`` to
-    ``0``, casts ``status`` and ``bytes_sent`` to ``int``, and delegates route
-    classification to :func:`_step1_classify_path`.
+    Retourne ``None`` si ``line`` est vide ou ne correspond pas à :data:`LOG_PATTERN`.
+    Convertit ``"-"`` dans ``customer_id`` en ``None``, ``"-"`` dans ``bytes_sent``
+    en ``0``, caste ``status`` et ``bytes_sent`` en ``int``, et délègue la
+    classification du chemin à :func:`_step1_classify_path`.
     """
-    raise NotImplementedError("TODO: implement _step2_parse_log_line")
+    raise NotImplementedError("À FAIRE : implémenter _step2_parse_log_line")
 
 
 def parse_log_line(line: str) -> dict[str, Any] | None:
-    """Public wrapper around :func:`_step2_parse_log_line`."""
+    """Façade publique autour de :func:`_step2_parse_log_line`."""
     return _step2_parse_log_line(line)
 
 
 def _step3_split_valid_and_malformed(
     raw_rdd: RDD[str],
 ) -> tuple[RDD[dict[str, Any]], RDD[str]]:
-    """Step 3: Split raw log lines into ``(valid_records_rdd, malformed_lines_rdd)``.
+    """Étape 3 : Sépare les lignes brutes en ``(valid_records_rdd, malformed_lines_rdd)``.
 
-    Use RDD ``.map`` and ``.filter`` with :func:`_step2_parse_log_line` so each
-    valid line becomes a parsed dict in ``valid_records_rdd`` and each empty or
-    malformed line remains as a raw string in ``malformed_lines_rdd``.
+    Utilisez ``.map`` et ``.filter`` sur le RDD avec :func:`_step2_parse_log_line`
+    afin que chaque ligne valide devienne un dictionnaire dans ``valid_records_rdd``
+    et chaque ligne vide ou malformée reste en chaîne brute dans ``malformed_lines_rdd``.
     """
-    raise NotImplementedError("TODO: implement _step3_split_valid_and_malformed")
+    raise NotImplementedError("À FAIRE : implémenter _step3_split_valid_and_malformed")
 
 
 def _step4_write_bronze_parquet(
@@ -102,16 +102,16 @@ def _step4_write_bronze_parquet(
     bronze_output_dir: str | Path,
     quarantine_output_dir: str | Path | None = None,
 ) -> dict[str, int]:
-    """Step 4: Write valid records and optional quarantine lines to Plain Parquet.
+    """Étape 4 : Écrit les enregistrements valides et la quarantaine en Plain Parquet.
 
-    - Convert ``valid_rdd`` to a DataFrame with :data:`BRONZE_SCHEMA` and write
-      Plain Parquet (``mode("overwrite")``) to ``bronze_output_dir``.
-    - If ``quarantine_output_dir`` is provided, write ``malformed_rdd`` to Plain
-      Parquet with a single string column ``raw_line``.
-    - Return ``{"total_lines": int, "valid_rows": int, "malformed_rows": int}``
-      where ``valid_rows + malformed_rows == total_lines``.
+    - Convertit ``valid_rdd`` en DataFrame avec :data:`BRONZE_SCHEMA` et écrit
+      en Plain Parquet (``mode("overwrite")``) dans ``bronze_output_dir``.
+    - Si ``quarantine_output_dir`` est fourni, écrit ``malformed_rdd`` en Plain
+      Parquet avec une seule colonne chaîne ``raw_line``.
+    - Retourne ``{"total_lines": int, "valid_rows": int, "malformed_rows": int}``
+      tel que ``valid_rows + malformed_rows == total_lines``.
     """
-    raise NotImplementedError("TODO: implement _step4_write_bronze_parquet")
+    raise NotImplementedError("À FAIRE : implémenter _step4_write_bronze_parquet")
 
 
 def build_bronze_clickstream(
@@ -120,35 +120,45 @@ def build_bronze_clickstream(
     bronze_output_dir: str | Path,
     quarantine_output_dir: str | Path | None = None,
 ) -> dict[str, int]:
-    """Wire Steps 1–4 together to ingest ``raw_log_path`` into Bronze Parquet.
+    """Assemble les étapes 1 à 4 pour ingérer ``raw_log_path`` en Parquet Bronze.
 
-    Read ``raw_log_path`` with ``spark.sparkContext.textFile(...)``, then
-    compose :func:`_step3_split_valid_and_malformed` and
+    Lisez ``raw_log_path`` avec ``spark.sparkContext.textFile(...)``, puis
+    enchaînez :func:`_step3_split_valid_and_malformed` et
     :func:`_step4_write_bronze_parquet`.
     """
-    raise NotImplementedError("TODO: implement build_bronze_clickstream")
+    raise NotImplementedError("À FAIRE : implémenter build_bronze_clickstream")
 
 
 def main() -> None:
-    """CLI entrypoint for running the Phase 1 Bronze pipeline."""
+    """Point d'entrée CLI pour exécuter le pipeline Phase 1 Bronze."""
     if str(Path(__file__).resolve().parent) not in sys.path:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
     setup = importlib.import_module("00_spark_setup")
 
-    parser = argparse.ArgumentParser(description="Run Phase 1 Bronze RDD pipeline.")
+    parser = argparse.ArgumentParser(description="Exécute le pipeline RDD Phase 1 Bronze.")
     parser.add_argument(
         "--dataset",
         choices=("sample", "big"),
         default="sample",
-        help="Dataset to process (default: sample).",
+        help="Jeu de données à traiter (par défaut : sample).",
     )
-    parser.add_argument("--input", type=Path, default=None, help="Override raw access.log path.")
-    parser.add_argument("--output", type=Path, default=None, help="Override Bronze Parquet dir.")
+    parser.add_argument(
+        "--input",
+        type=Path,
+        default=None,
+        help="Remplace le chemin vers access.log brut.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Remplace le dossier Parquet Bronze de sortie.",
+    )
     parser.add_argument(
         "--quarantine",
         type=Path,
         default=None,
-        help="Override quarantine Parquet dir.",
+        help="Remplace le dossier Parquet de quarantaine.",
     )
     args = parser.parse_args()
 
@@ -166,7 +176,7 @@ def main() -> None:
             bronze_output_dir=bronze_out,
             quarantine_output_dir=quarantine_out,
         )
-        print(f"Bronze pipeline ({args.dataset}) complete: {metrics}")
+        print(f"Pipeline Bronze ({args.dataset}) terminé : {metrics}")
     finally:
         spark.stop()
 

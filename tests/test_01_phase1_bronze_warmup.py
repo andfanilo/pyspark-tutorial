@@ -1,4 +1,4 @@
-"""Phase 1 (Bronze — RDD) Step 1 tests for lab/01_phase1_bronze_warmup.py."""
+"""Tests Phase 1 (Bronze — RDD) Étape 1 pour lab/01_phase1_bronze_warmup.py."""
 
 from __future__ import annotations
 

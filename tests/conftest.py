@@ -1,4 +1,4 @@
-"""Shared pytest fixtures for the E-Commerce Medallion PySpark lab."""
+"""Fixtures pytest partagées pour le TP PySpark Médaillon E-Commerce."""
 
 from __future__ import annotations
 
@@ -21,12 +21,12 @@ spark_setup = importlib.import_module("00_spark_setup")
 
 
 class SamplePipelineCache:
-    """Lazy session-scoped cache for Bronze -> Silver -> Gold sample outputs.
+    """Cache paresseux (portée session) pour les sorties Bronze -> Silver -> Gold sur sample.
 
-    Calling ``ensure_*`` inside a test body (rather than inside a pytest fixture)
-    guarantees that unimplemented starter stubs fail cleanly with
-    ``NotImplementedError`` instead of fixture setup errors, while avoiding
-    redundant pipeline rebuilds once student stages are implemented.
+    Appeler ``ensure_*`` à l'intérieur du corps du test (plutôt que dans une
+    fixture pytest) garantit que les fonctions non encore implémentées échouent
+    proprement avec ``NotImplementedError`` (et non une erreur de fixture), tout
+    en évitant de reconstruire les mêmes couches plusieurs fois une fois codées.
     """
 
     def __init__(
@@ -88,7 +88,7 @@ class SamplePipelineCache:
 
 @pytest.fixture(scope="session")
 def spark() -> Iterator[SparkSession]:
-    """Session-scoped local JVM SparkSession with UI disabled for fast tests."""
+    """SparkSession locale JVM partagée pour toute la session pytest (UI désactivée)."""
     prev_ui = os.environ.get("SPARK_UI_ENABLED")
     os.environ["SPARK_UI_ENABLED"] = "false"
     session = spark_setup.get_spark(
@@ -108,13 +108,13 @@ def spark() -> Iterator[SparkSession]:
 
 @pytest.fixture(scope="session")
 def sample_data_dir() -> Path:
-    """Path to the deterministic sample dataset under ``data/sample/``."""
+    """Chemin vers le jeu de données d'échantillon déterministe dans ``data/sample/``."""
     return spark_setup.SAMPLE_DATA_DIR
 
 
 @pytest.fixture(scope="session")
 def load_lab() -> Callable[[str], ModuleType]:
-    """Loader for number-prefixed modules in ``lab/`` with cloudpickle by-value support."""
+    """Chargeur pour les modules préfixés de ``lab/`` avec support cloudpickle par valeur."""
     return spark_setup.load_lab_module
 
 
@@ -125,7 +125,7 @@ def sample_cache(
     tmp_path_factory: pytest.TempPathFactory,
     load_lab: Callable[[str], ModuleType],
 ) -> SamplePipelineCache:
-    """Lazy session cache for sample Bronze, Silver, and Gold outputs."""
+    """Cache paresseux partagé pour les couches Bronze, Silver et Gold sur sample."""
     return SamplePipelineCache(
         spark=spark,
         sample_data_dir=sample_data_dir,

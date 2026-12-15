@@ -1,4 +1,4 @@
-"""Environment & Spark sanity checks — these tests MUST pass on the starter project."""
+"""Vérifications d'environnement et de Spark — ces tests DOIVENT passer sur le dépôt de départ."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ EXPECTED_NOTEBOOKS: tuple[str, ...] = (
 
 
 def test_spark_session_and_utc_timezone(spark: SparkSession) -> None:
-    """Spark 4.x starts locally in JVM mode with UTC session timezone."""
+    """Spark 4.x démarre localement sur la JVM avec le fuseau horaire UTC."""
     assert spark.version.startswith("4.")
     assert spark.conf.get("spark.sql.session.timeZone") == "UTC"
 
@@ -32,7 +32,7 @@ def test_rdd_partial_read_and_transformations(
     spark: SparkSession,
     sample_data_dir: Path,
 ) -> None:
-    """Python RDD workers handle map/filter/first/take cleanly (including on large Windows files)."""
+    """Les workers RDD Python exécutent map/filter/first/take proprement (y compris sous Windows)."""
     rdd = spark.sparkContext.parallelize(range(1, 21), numSlices=2)
     evens = rdd.filter(lambda x: x % 2 == 0).map(lambda x: x * 10)
     assert evens.first() == 20
@@ -48,7 +48,7 @@ def test_load_lab_module_rdd_cloudpickle_serialization(
     spark: SparkSession,
     load_lab,
 ) -> None:
-    """Top-level functions from load_lab_module() (and reload=True) serialize to RDD workers."""
+    """Les fonctions chargées via load_lab_module() (et reload=True) se sérialisent vers les workers RDD."""
     mod = load_lab("00_spark_setup")
     reloaded = load_lab("00_spark_setup", reload=True)
     assert reloaded is not mod
@@ -61,7 +61,7 @@ def test_sparksql_and_plain_parquet_roundtrip(
     spark: SparkSession,
     tmp_path: Path,
 ) -> None:
-    """SparkSQL, Plain Parquet, and partitioned Parquet work without winutils.exe."""
+    """SparkSQL, Plain Parquet et Parquet partitionné fonctionnent sans winutils.exe."""
     df = spark.createDataFrame(
         [
             (1, "Fitness", 49.99),
@@ -77,7 +77,7 @@ def test_sparksql_and_plain_parquet_roundtrip(
 
     parquet_dir = tmp_path / "plain_parquet"
     agg.write.mode("overwrite").parquet(str(parquet_dir))
-    assert list(parquet_dir.glob("*.parquet")), "Expected at least one .parquet part file"
+    assert list(parquet_dir.glob("*.parquet")), "Au moins un fichier .parquet est attendu"
 
     reloaded = spark.read.parquet(str(parquet_dir)).orderBy("dept").collect()
     assert [(r["dept"], r["total"]) for r in reloaded] == [
@@ -92,25 +92,25 @@ def test_sparksql_and_plain_parquet_roundtrip(
 
 
 def test_sample_dataset_files_present(sample_data_dir: Path) -> None:
-    """Sample dataset files and zipped big archive exist in data/."""
+    """Les fichiers d'échantillon et la grande archive zip sont présents dans data/."""
     for filename in spark_setup.EXPECTED_DATA_FILES:
         path = sample_data_dir / filename
-        assert path.is_file() and path.stat().st_size > 0, f"Missing or empty {path}"
+        assert path.is_file() and path.stat().st_size > 0, f"Fichier manquant ou vide : {path}"
     assert spark_setup.BIG_DATA_ZIP.is_file()
     assert spark_setup.BIG_DATA_ZIP.stat().st_size < 100 * 1024 * 1024
 
 
 def test_playground_notebooks_valid_and_clean() -> None:
-    """Prepared scratchpad notebooks are valid nbformat v4 with no nbgrader or .toPandas()."""
+    """Les notebooks bac à sable sont en nbformat v4 valide sans nbgrader ni .toPandas()."""
     nb_dir = spark_setup.PROJECT_ROOT / "notebooks"
-    assert nb_dir.is_dir(), f"Missing notebooks directory: {nb_dir}"
+    assert nb_dir.is_dir(), f"Dossier notebooks manquant : {nb_dir}"
 
     for filename in EXPECTED_NOTEBOOKS:
         nb_path = nb_dir / filename
-        assert nb_path.is_file(), f"Missing playground notebook: {nb_path}"
+        assert nb_path.is_file(), f"Notebook bac à sable manquant : {nb_path}"
         raw_text = nb_path.read_text(encoding="utf-8")
-        assert "nbgrader" not in raw_text.lower(), f"Found nbgrader metadata in {filename}"
-        assert ".toPandas(" not in raw_text, f"Found forbidden .toPandas() in {filename}"
+        assert "nbgrader" not in raw_text.lower(), f"Métadonnées nbgrader détectées dans {filename}"
+        assert ".toPandas(" not in raw_text, f"Appel interdit .toPandas() détecté dans {filename}"
 
         data = json.loads(raw_text)
         assert data.get("nbformat") == 4

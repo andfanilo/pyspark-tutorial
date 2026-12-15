@@ -1,4 +1,4 @@
-"""Phase 3 (Gold — Datamart & ML) Step 1 tests for lab/07_phase3_gold_warmup.py."""
+"""Tests Phase 3 (Gold — Datamart & ML) Étape 1 pour lab/07_phase3_gold_warmup.py."""
 
 from __future__ import annotations
 

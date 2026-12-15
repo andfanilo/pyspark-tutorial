@@ -1,4 +1,4 @@
-"""Phase 2 (Silver — SparkSQL) Step 1 tests for lab/04_phase2_silver_warmup.py."""
+"""Tests Phase 2 (Silver — SparkSQL) Étape 1 pour lab/04_phase2_silver_warmup.py."""
 
 from __future__ import annotations
 

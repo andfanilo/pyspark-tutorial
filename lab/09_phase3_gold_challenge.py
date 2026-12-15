@@ -1,4 +1,4 @@
-"""Phase 3 (Gold — Datamart & ML) — Step 3: Mini graded challenge (features & models)."""
+"""Phase 3 (Gold — Datamart & ML) — Étape 3 : Mini-défi noté (ingénierie de variables et modèles)."""
 
 from __future__ import annotations
 
@@ -8,21 +8,21 @@ from pyspark.sql import DataFrame, SparkSession
 
 
 def engineer_behavioral_features(customer_360_df: DataFrame) -> DataFrame:
-    """Add clickstream conversion and error ratio features without target leakage.
+    """Ajoute des ratios comportementaux de conversion et d'erreur sans fuite de cible.
 
-    Adds three ``double`` columns to ``customer_360_df`` using safe
-    divide-by-zero guards (returning ``0.0`` when the denominator is ``<= 0``):
-    - ``cart_per_view_ratio``: ``add_to_cart_events / product_views``
-    - ``checkout_per_cart_ratio``: ``checkout_events / add_to_cart_events``
-    - ``error_ratio``: ``error_events / total_events``
+    Ajoute trois colonnes ``double`` à ``customer_360_df`` en protégeant chaque
+    division par zéro (retourne ``0.0`` lorsque le dénominateur est ``<= 0``) :
+    - ``cart_per_view_ratio`` : ``add_to_cart_events / product_views``
+    - ``checkout_per_cart_ratio`` : ``checkout_events / add_to_cart_events``
+    - ``error_ratio`` : ``error_events / total_events``
 
     Args:
-        customer_360_df: Gold ``dm_customer_360`` DataFrame.
+        customer_360_df: DataFrame Gold ``dm_customer_360``.
 
     Returns:
-        DataFrame with all existing columns plus the three ratio columns.
+        DataFrame contenant toutes les colonnes existantes plus les trois ratios.
     """
-    raise NotImplementedError("TODO: implement engineer_behavioral_features")
+    raise NotImplementedError("À FAIRE : implémenter engineer_behavioral_features")
 
 
 def compare_ml_models(
@@ -31,28 +31,28 @@ def compare_ml_models(
     output_dir: str | Path,
     seed: int = 42,
 ) -> list[dict[str, object]]:
-    """Train and compare ``LogisticRegression`` and ``RandomForestClassifier``.
+    """Entraîne et compare ``LogisticRegression`` et ``RandomForestClassifier``.
 
-    Applies :func:`engineer_behavioral_features`, splits ``[0.8, 0.2]`` with
-    ``seed``, and trains both models strictly on clickstream + engineered ratio
-    + customer profile features (zero order-derived leakage) to predict
-    ``is_repeat_buyer``.
+    Applique :func:`engineer_behavioral_features`, découpe en ``[0.8, 0.2]``
+    avec ``seed``, et entraîne les deux modèles uniquement sur les variables
+    clickstream + ratios construits + profil client (zéro fuite issue des
+    commandes) pour prédire ``is_repeat_buyer``.
 
-    Evaluates each model on the test set for:
+    Évalue chaque modèle sur le jeu de test selon :
     - ``roc_auc`` (``BinaryClassificationEvaluator(metricName="areaUnderROC")``)
     - ``pr_auc`` (``BinaryClassificationEvaluator(metricName="areaUnderPR")``)
     - ``accuracy`` (``MulticlassClassificationEvaluator(metricName="accuracy")``)
 
-    Writes a Plain Parquet table at ``Path(output_dir) / "model_comparison"``
-    with columns ``["model_name", "roc_auc", "pr_auc", "accuracy"]``.
+    Écrit une table Plain Parquet dans ``Path(output_dir) / "model_comparison"``
+    avec les colonnes ``["model_name", "roc_auc", "pr_auc", "accuracy"]``.
 
     Args:
-        spark: Active SparkSession.
-        customer_360_df: Gold ``dm_customer_360`` DataFrame.
-        output_dir: Directory under which ``model_comparison`` Parquet is written.
-        seed: Random split and classifier seed.
+        spark: SparkSession active.
+        customer_360_df: DataFrame Gold ``dm_customer_360``.
+        output_dir: Dossier parent où écrire le Parquet ``model_comparison``.
+        seed: Graine aléatoire pour le découpage et les classifieurs.
 
     Returns:
-        List of result dictionaries sorted by ``roc_auc`` descending.
+        Liste de dictionnaires de résultats triés par ``roc_auc`` décroissant.
     """
-    raise NotImplementedError("TODO: implement compare_ml_models")
+    raise NotImplementedError("À FAIRE : implémenter compare_ml_models")

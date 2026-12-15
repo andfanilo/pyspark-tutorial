@@ -1,8 +1,9 @@
-"""Phase 2 (Silver — SparkSQL) — Step 2: Clean, deduplicate, and join into Silver Parquet.
+"""Phase 2 (Silver — SparkSQL) — Étape 2 : Nettoyage, déduplication et jointures Silver.
 
-Implement the four private helpers ``_step1``..``_step4`` one by one (testing
-each with ``uv run pytest tests/test_05_phase2_silver_pipeline.py -k step1``
-through ``step4``), then wire them together inside :func:`build_silver_layer`.
+Implémentez d'abord les quatre fonctions auxiliaires privées ``_step1``..``_step4``
+une par une (en testant chacune avec
+``uv run pytest tests/test_05_phase2_silver_pipeline.py -k step1`` jusqu'à ``step4``),
+puis assemblez-les dans :func:`build_silver_layer`.
 """
 
 from __future__ import annotations
@@ -25,33 +26,34 @@ BOT_KEYWORDS: tuple[str, ...] = ("bot", "crawler", "spider", "curl")
 
 
 def _step1_clean_customers(customers_df: DataFrame) -> DataFrame:
-    """Step 1: Normalize ``customers.csv`` into ``silver_customers``.
+    """Étape 1 : Normalise ``customers.csv`` en table ``silver_customers``.
 
-    Rules:
-    - Trim ``customer_id`` (drop null/blank) and trim/lowercase ``email``.
-    - Trim & uppercase ``country``, mapping ``"FRANCE"`` -> ``"FR"``.
-    - Trim & lowercase ``loyalty_tier``.
-    - Coalesce null or blank ``city`` to ``"Unknown"``.
-    - Cast ``signup_date`` to ``DateType``.
+    Règles :
+    - Nettoyer ``customer_id`` (exclure nul/vide) et nettoyer/mettre en minuscules ``email``.
+    - Nettoyer et mettre en majuscules ``country``, en remplaçant ``"FRANCE"`` par ``"FR"``.
+    - Nettoyer et mettre en minuscules ``loyalty_tier``.
+    - Remplacer ``city`` nul ou vide par ``"Unknown"``.
+    - Caster ``signup_date`` en ``DateType``.
 
-    Returns columns:
+    Colonnes retournées :
     ``customer_id, email, country, city, signup_date, loyalty_tier``.
     """
-    raise NotImplementedError("TODO: implement _step1_clean_customers")
+    raise NotImplementedError("À FAIRE : implémenter _step1_clean_customers")
 
 
 def _step2_clean_products(products_df: DataFrame) -> DataFrame:
-    """Step 2: Normalize ``products.csv`` by trimming strings and filtering invalid prices.
+    """Étape 2 : Normalise ``products.csv`` (chaînes nettoyées et prix valides).
 
-    Rules:
-    - Trim ``product_name``, ``category_name``, and ``department_name``.
-    - Cast ``product_id`` to ``int`` and ``unit_price`` to ``double``.
-    - Keep only rows with non-null ``product_id`` and ``unit_price > 0``.
+    Règles :
+    - Supprimer les espaces en début/fin sur ``product_name``, ``category_name``
+      et ``department_name``.
+    - Caster ``product_id`` en ``int`` et ``unit_price`` en ``double``.
+    - Ne conserver que les lignes avec ``product_id`` non nul et ``unit_price > 0``.
 
-    Returns columns:
+    Colonnes retournées :
     ``product_id, product_name, category_name, department_name, unit_price``.
     """
-    raise NotImplementedError("TODO: implement _step2_clean_products")
+    raise NotImplementedError("À FAIRE : implémenter _step2_clean_products")
 
 
 def _step3_clean_and_enrich_clickstream(
@@ -59,24 +61,24 @@ def _step3_clean_and_enrich_clickstream(
     clean_products_df: DataFrame,
     silver_customers_df: DataFrame,
 ) -> DataFrame:
-    """Step 3: Filter bots, parse timestamps, and LEFT JOIN catalog & customers.
+    """Étape 3 : Filtre les bots, parse les timestamps et enrichit par LEFT JOIN.
 
-    Rules:
-    - Filter out rows where ``user_agent`` matches any keyword in
-      :data:`BOT_KEYWORDS` (case-insensitive).
-    - Parse ``event_ts_raw`` (``dd/MMM/yyyy:HH:mm:ss Z``) into ``event_ts``
-      (``timestamp``) and ``event_date`` (``date``) using ``TRY_TO_TIMESTAMP``;
-      drop rows where ``event_ts`` is null.
-    - **LEFT JOIN** ``clean_products_df`` on ``product_id`` and **LEFT JOIN**
-      ``silver_customers_df`` on ``customer_id`` so anonymous and non-product
-      events are preserved.
+    Règles :
+    - Exclure les lignes dont ``user_agent`` contient un mot-clé de
+      :data:`BOT_KEYWORDS` (insensible à la casse).
+    - Parser ``event_ts_raw`` (``dd/MMM/yyyy:HH:mm:ss Z``) en ``event_ts``
+      (``timestamp``) et ``event_date`` (``date``) avec ``TRY_TO_TIMESTAMP`` ;
+      exclure les lignes où ``event_ts`` est nul.
+    - Faire un **LEFT JOIN** avec ``clean_products_df`` sur ``product_id`` et un
+      **LEFT JOIN** avec ``silver_customers_df`` sur ``customer_id`` afin de
+      conserver les visites anonymes et les pages hors produit.
 
-    Returns columns:
+    Colonnes retournées :
     ``ip, customer_id, event_ts, event_date, method, path, status, bytes_sent,
     event_type, product_id, category_name, department_name, customer_country,
     loyalty_tier``.
     """
-    raise NotImplementedError("TODO: implement _step3_clean_and_enrich_clickstream")
+    raise NotImplementedError("À FAIRE : implémenter _step3_clean_and_enrich_clickstream")
 
 
 def _step4_clean_and_enrich_orders(
@@ -84,25 +86,25 @@ def _step4_clean_and_enrich_orders(
     clean_products_df: DataFrame,
     silver_customers_df: DataFrame,
 ) -> DataFrame:
-    """Step 4: Deduplicate, validate, and INNER JOIN orders with products & customers.
+    """Étape 4 : Déduplique, valide et enrichit les commandes par INNER JOIN.
 
-    Rules:
-    - Deduplicate on ``order_id``.
-    - Normalize ``status`` (trim + lower) and keep only :data:`VALID_ORDER_STATUSES`.
-    - Keep ``quantity > 0`` and ``unit_price > 0`` (preserving ``unit_price``
-      from ``orders.jsonl`` — do NOT overwrite with ``products.csv``).
-    - Coalesce null ``discount_pct`` to ``0.0`` and keep ``0.0 <= discount_pct <= 0.9``.
-    - Parse ``order_timestamp`` into ``order_ts`` (``timestamp``) and
-      ``order_date`` (``date``) using ``TRY_TO_TIMESTAMP``; drop null timestamps.
-    - **INNER JOIN** ``silver_customers_df`` and ``clean_products_df``.
-    - Compute ``net_amount = round(quantity * unit_price * (1.0 - discount_pct), 2)``.
+    Règles :
+    - Dédupliquer sur ``order_id``.
+    - Normaliser ``status`` (trim + minuscules) et ne garder que :data:`VALID_ORDER_STATUSES`.
+    - Garder ``quantity > 0`` et ``unit_price > 0`` (en conservant ``unit_price``
+      issu de ``orders.jsonl`` — ne PAS l'écraser avec ``products.csv``).
+    - Remplacer ``discount_pct`` nul par ``0.0`` et garder ``0.0 <= discount_pct <= 0.9``.
+    - Parser ``order_timestamp`` en ``order_ts`` (``timestamp``) et
+      ``order_date`` (``date``) avec ``TRY_TO_TIMESTAMP`` ; exclure les valeurs nulles.
+    - Faire un **INNER JOIN** avec ``silver_customers_df`` et ``clean_products_df``.
+    - Calculer ``net_amount = round(quantity * unit_price * (1.0 - discount_pct), 2)``.
 
-    Returns columns:
+    Colonnes retournées :
     ``order_id, customer_id, product_id, product_name, category_name,
     department_name, quantity, unit_price, discount_pct, net_amount, order_ts,
     order_date, status, payment_method, customer_country, loyalty_tier``.
     """
-    raise NotImplementedError("TODO: implement _step4_clean_and_enrich_orders")
+    raise NotImplementedError("À FAIRE : implémenter _step4_clean_and_enrich_orders")
 
 
 def build_silver_layer(
@@ -111,34 +113,49 @@ def build_silver_layer(
     raw_data_dir: str | Path,
     silver_output_dir: str | Path,
 ) -> dict[str, int]:
-    """Wire Steps 1–4 together and write Silver Plain Parquet tables.
+    """Assemble les étapes 1 à 4 et écrit les tables Plain Parquet Silver.
 
-    Read Bronze clickstream Parquet plus ``customers.csv``, ``products.csv``,
-    and ``orders.jsonl`` from ``raw_data_dir``, compose ``_step1``..``_step4``,
-    write ``silver_customers``, ``silver_orders``, and ``silver_clickstream``
-    Plain Parquet directories under ``silver_output_dir``, and return:
+    Lisez le Parquet Bronze clickstream ainsi que ``customers.csv``, ``products.csv``
+    et ``orders.jsonl`` depuis ``raw_data_dir``, enchaînez ``_step1``..``_step4``,
+    écrivez les dossiers Plain Parquet ``silver_customers``, ``silver_orders`` et
+    ``silver_clickstream`` sous ``silver_output_dir``, puis retournez :
     ``{"silver_clickstream_rows": int, "silver_orders_rows": int,
     "silver_customers_rows": int}``.
     """
-    raise NotImplementedError("TODO: implement build_silver_layer")
+    raise NotImplementedError("À FAIRE : implémenter build_silver_layer")
 
 
 def main() -> None:
-    """CLI entrypoint for running the Phase 2 Silver pipeline."""
+    """Point d'entrée CLI pour exécuter le pipeline Phase 2 Silver."""
     if str(Path(__file__).resolve().parent) not in sys.path:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
     setup = importlib.import_module("00_spark_setup")
 
-    parser = argparse.ArgumentParser(description="Run Phase 2 Silver SparkSQL pipeline.")
+    parser = argparse.ArgumentParser(description="Exécute le pipeline SparkSQL Phase 2 Silver.")
     parser.add_argument(
         "--dataset",
         choices=("sample", "big"),
         default="sample",
-        help="Dataset to process (default: sample).",
+        help="Jeu de données à traiter (par défaut : sample).",
     )
-    parser.add_argument("--bronze-dir", type=Path, default=None, help="Override Bronze Parquet dir.")
-    parser.add_argument("--raw-dir", type=Path, default=None, help="Override raw data dir.")
-    parser.add_argument("--output", type=Path, default=None, help="Override Silver output dir.")
+    parser.add_argument(
+        "--bronze-dir",
+        type=Path,
+        default=None,
+        help="Remplace le dossier Parquet Bronze en entrée.",
+    )
+    parser.add_argument(
+        "--raw-dir",
+        type=Path,
+        default=None,
+        help="Remplace le dossier des fichiers bruts.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Remplace le dossier de sortie Silver.",
+    )
     args = parser.parse_args()
 
     raw_dir = args.raw_dir or setup.resolve_dataset_dir(args.dataset)
@@ -154,7 +171,7 @@ def main() -> None:
             raw_data_dir=raw_dir,
             silver_output_dir=silver_out,
         )
-        print(f"Silver pipeline ({args.dataset}) complete: {metrics}")
+        print(f"Pipeline Silver ({args.dataset}) terminé : {metrics}")
     finally:
         spark.stop()
 

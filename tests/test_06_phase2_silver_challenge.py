@@ -1,4 +1,4 @@
-"""Phase 2 (Silver — SparkSQL) Step 3 tests for lab/06_phase2_silver_challenge.py."""
+"""Tests Phase 2 (Silver — SparkSQL) Étape 3 pour lab/06_phase2_silver_challenge.py."""
 
 from __future__ import annotations
 
@@ -63,8 +63,8 @@ def test_challenge_department_conversion_funnel(spark: SparkSession, load_lab) -
             ("Fitness", "product_view"),
             ("Fitness", "add_to_cart"),
             ("Fitness", "add_to_cart"),
-            ("Outdoors", "product_view"),  # click-only department
-            (None, "checkout"),  # null department must be excluded
+            ("Outdoors", "product_view"),  # département présent uniquement dans les clics
+            (None, "checkout"),  # département nul à exclure
         ],
         ["department_name", "event_type"],
     )
@@ -72,7 +72,7 @@ def test_challenge_department_conversion_funnel(spark: SparkSession, load_lab) -
         [
             ("Fitness", "completed"),
             ("Fitness", "cancelled"),
-            ("Golf", "completed"),  # order-only department
+            ("Golf", "completed"),  # département présent uniquement dans les commandes
         ],
         ["department_name", "status"],
     )
@@ -115,8 +115,8 @@ def test_challenge_top_product_per_department(spark: SparkSession, load_lab) -> 
     df = spark.createDataFrame(
         [
             ("Fitness", 10, "Mat", 100.0, "completed"),
-            ("Fitness", 20, "Bike", 100.0, "completed"),  # tie -> smaller product_id wins
-            ("Fitness", 30, "Bench", 500.0, "returned"),  # ignored
+            ("Fitness", 20, "Bike", 100.0, "completed"),  # égalité -> plus petit product_id retenu
+            ("Fitness", 30, "Bench", 500.0, "returned"),  # ignoré
             ("Golf", 5, "Putter", 80.0, "completed"),
             ("Golf", 5, "Putter", 45.5, "completed"),
             ("Golf", 6, "Driver", 90.0, "completed"),

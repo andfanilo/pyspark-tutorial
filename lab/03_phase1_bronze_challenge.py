@@ -1,9 +1,9 @@
-"""Phase 1 (Bronze — RDD) — Step 3: Mini graded challenge (bot & error audit).
+"""Phase 1 (Bronze — RDD) — Étape 3 : Mini-défi noté (audit des bots et anomalies HTTP).
 
-Implement all analytics using pure PySpark RDD transformations and actions.
-Malformed log lines must be ignored (excluded from all counts and denominators).
-Both :func:`hourly_error_rate` and :func:`top_suspicious_ips` operate on all
-valid log lines (including bot traffic).
+Implémentez toutes les analyses uniquement avec des transformations et actions
+RDD PySpark. Les lignes malformées doivent être ignorées (exclues de tous les
+comptages et dénominateurs). :func:`hourly_error_rate` et :func:`top_suspicious_ips`
+portent sur toutes les lignes valides (bots inclus).
 """
 
 from __future__ import annotations
@@ -29,36 +29,36 @@ MONTH_MAP: dict[str, str] = {
 
 
 def detect_bot_traffic(rdd: RDD[str]) -> dict[str, int]:
-    """Classify valid access log requests as bot vs human traffic.
+    """Classe les requêtes valides entre trafic bot et trafic humain.
 
-    A valid log line is classified as bot traffic when its ``user_agent``
-    contains any keyword in :data:`BOT_KEYWORDS` (case-insensitive).
+    Une ligne valide est classée comme bot lorsque son ``user_agent`` contient
+    un mot-clé de :data:`BOT_KEYWORDS` (insensible à la casse).
 
     Args:
-        rdd: RDD of raw log lines.
+        rdd: RDD de lignes de log brutes.
 
     Returns:
-        Dictionary ``{"bot_requests": int, "human_requests": int,
+        Dictionnaire ``{"bot_requests": int, "human_requests": int,
         "bot_unique_ips": int}``.
     """
-    raise NotImplementedError("TODO: implement detect_bot_traffic")
+    raise NotImplementedError("À FAIRE : implémenter detect_bot_traffic")
 
 
 def hourly_error_rate(rdd: RDD[str]) -> list[tuple[str, float]]:
-    """Compute the HTTP error rate (``status >= 400``) per UTC hour.
+    """Calcule le taux d'erreurs HTTP (``status >= 400``) par heure UTC.
 
-    Parse the raw timestamp (e.g. ``15/Jan/2026:14:22:09 +0000``) using
-    :data:`MONTH_MAP` (never relying on OS locale) and format the UTC hour key
-    as ``"YYYY-MM-DD HH"``.
+    Parsez l'horodatage brut (ex. ``15/Jan/2026:14:22:09 +0000``) à l'aide de
+    :data:`MONTH_MAP` (sans dépendre de la locale du système) et formatez la
+    clé horaire UTC sous la forme ``"YYYY-MM-DD HH"``.
 
     Args:
-        rdd: RDD of raw log lines.
+        rdd: RDD de lignes de log brutes.
 
     Returns:
-        List of ``(utc_hour, error_rate)`` sorted ascending by ``utc_hour``,
-        where ``error_rate = round(error_count / total_count, 4)``.
+        Liste de tuples ``(utc_hour, error_rate)`` triés par ``utc_hour``
+        croissant, avec ``error_rate = round(error_count / total_count, 4)``.
     """
-    raise NotImplementedError("TODO: implement hourly_error_rate")
+    raise NotImplementedError("À FAIRE : implémenter hourly_error_rate")
 
 
 def top_suspicious_ips(
@@ -66,20 +66,20 @@ def top_suspicious_ips(
     min_requests: int = 10,
     top_k: int = 5,
 ) -> list[tuple[str, int, float]]:
-    """Identify the top ``top_k`` IPs with the highest HTTP error rates.
+    """Identifie les ``top_k`` adresses IP ayant le taux d'erreurs HTTP le plus élevé.
 
-    Includes all valid log lines (including bots), keeps only IPs with at least
-    ``min_requests`` valid requests, and computes
+    Inclut toutes les lignes valides (bots compris), ne conserve que les IP
+    ayant au moins ``min_requests`` requêtes valides, et calcule
     ``error_rate = round(error_count / total_requests, 4)``.
 
-    Results are sorted by ``(-error_rate, -total_requests, ip)``.
+    Les résultats sont triés selon ``(-error_rate, -total_requests, ip)``.
 
     Args:
-        rdd: RDD of raw log lines.
-        min_requests: Minimum valid requests required for an IP to qualify.
-        top_k: Maximum number of IPs to return.
+        rdd: RDD de lignes de log brutes.
+        min_requests: Nombre minimal de requêtes valides pour retenir une IP.
+        top_k: Nombre maximal d'IP à retourner.
 
     Returns:
-        List of up to ``top_k`` tuples ``(ip, total_requests, error_rate)``.
+        Liste d'au plus ``top_k`` tuples ``(ip, total_requests, error_rate)``.
     """
-    raise NotImplementedError("TODO: implement top_suspicious_ips")
+    raise NotImplementedError("À FAIRE : implémenter top_suspicious_ips")

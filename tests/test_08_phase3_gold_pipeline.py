@@ -1,4 +1,4 @@
-"""Phase 3 (Gold — Datamart & ML) Step 2 tests for lab/08_phase3_gold_pipeline.py."""
+"""Tests Phase 3 (Gold — Datamart & ML) Étape 2 pour lab/08_phase3_gold_pipeline.py."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from pyspark.sql.types import (
 
 
 def test_step1_build_daily_kpis(spark: SparkSession, load_lab) -> None:
-    """Step 1 unit test: FULL OUTER JOIN on date, zero-filling, and safe return_rate."""
+    """Test unitaire Étape 1 : FULL OUTER JOIN sur la date, zéros et return_rate sûr."""
     mod = load_lab("08_phase3_gold_pipeline")
 
     clicks_df = spark.createDataFrame(
@@ -28,7 +28,7 @@ def test_step1_build_daily_kpis(spark: SparkSession, load_lab) -> None:
             (date(2026, 1, 1), "10.0.0.1"),
             (date(2026, 1, 1), "10.0.0.1"),
             (date(2026, 1, 1), "10.0.0.2"),
-            (date(2026, 1, 2), "10.0.0.3"),  # clicks-only day
+            (date(2026, 1, 2), "10.0.0.3"),  # jour avec clics uniquement
         ],
         schema=StructType(
             [
@@ -42,7 +42,7 @@ def test_step1_build_daily_kpis(spark: SparkSession, load_lab) -> None:
             (date(2026, 1, 1), "completed", 100.0),
             (date(2026, 1, 1), "completed", 50.0),
             (date(2026, 1, 1), "returned", 40.0),
-            (date(2026, 1, 3), "completed", 80.0),  # orders-only day
+            (date(2026, 1, 3), "completed", 80.0),  # jour avec commandes uniquement
         ],
         schema=StructType(
             [
@@ -79,13 +79,13 @@ def test_step1_build_daily_kpis(spark: SparkSession, load_lab) -> None:
 
 
 def test_step2_build_customer_360(spark: SparkSession, load_lab) -> None:
-    """Step 2 unit test: LEFT JOIN spine preserves silent customers and computes repeat label."""
+    """Test unitaire Étape 2 : le socle LEFT JOIN conserve les clients inactifs et calcule la cible."""
     mod = load_lab("08_phase3_gold_pipeline")
 
     customers_df = spark.createDataFrame(
         [
             ("C1", "FR", "gold"),
-            ("C2", "DE", "bronze"),  # silent customer: 0 clicks, 0 orders
+            ("C2", "DE", "bronze"),  # client inactif : 0 clic, 0 commande
         ],
         ["customer_id", "country", "loyalty_tier"],
     )
@@ -153,7 +153,7 @@ def test_step2_build_customer_360(spark: SparkSession, load_lab) -> None:
 
 
 def test_step3_build_ml_pipeline(load_lab) -> None:
-    """Step 3 unit test: unfitted leak-free ML Pipeline structure."""
+    """Test unitaire Étape 3 : structure du Pipeline ML sans fuite de cible."""
     mod = load_lab("08_phase3_gold_pipeline")
     pipeline = mod._step3_build_ml_pipeline()
     assert isinstance(pipeline, Pipeline)
@@ -163,14 +163,20 @@ def test_step3_build_ml_pipeline(load_lab) -> None:
     assemblers = [s for s in stages if isinstance(s, VectorAssembler)]
     assert len(assemblers) == 1
     input_cols = set(assemblers[0].getInputCols())
-    # Ensure zero order-derived target leakage in the feature assembler
-    forbidden = {"completed_orders", "returned_orders", "total_spend", "avg_order_value", "is_repeat_buyer"}
-    assert input_cols.isdisjoint(forbidden), f"Target leakage detected: {input_cols & forbidden}"
+    # Vérifie l'absence totale de variables issues des commandes dans le VectorAssembler
+    forbidden = {
+        "completed_orders",
+        "returned_orders",
+        "total_spend",
+        "avg_order_value",
+        "is_repeat_buyer",
+    }
+    assert input_cols.isdisjoint(forbidden), f"Fuite de cible détectée : {input_cols & forbidden}"
     assert set(mod.ML_NUMERIC_FEATURES).issubset(input_cols)
 
 
 def test_step4_train_and_evaluate_model(spark: SparkSession, load_lab) -> None:
-    """Step 4 unit test: train/eval returns formatted predictions and ROC-AUC in [0, 1]."""
+    """Test unitaire Étape 4 : entraînement/évaluation et format de ml_predictions."""
     mod = load_lab("08_phase3_gold_pipeline")
     rows = []
     for i in range(40):
@@ -226,7 +232,7 @@ def test_pipeline_build_gold_layer_sample(
     spark: SparkSession,
     sample_cache,
 ) -> None:
-    """End-to-end Bronze -> Silver -> Gold pipeline test on data/sample/."""
+    """Test d'intégration Bronze -> Silver -> Gold sur data/sample/."""
     gold_dir, metrics = sample_cache.ensure_gold()
 
     assert metrics["daily_kpis_rows"] == 31
@@ -235,7 +241,7 @@ def test_pipeline_build_gold_layer_sample(
     assert metrics["test_auc"] >= 0.70
 
     for table in ("dm_daily_kpis", "dm_customer_360", "ml_predictions"):
-        assert list((gold_dir / table).glob("*.parquet")), f"Missing Parquet for {table}"
+        assert list((gold_dir / table).glob("*.parquet")), f"Parquet manquant pour {table}"
 
     kpis_df = spark.read.parquet(str(gold_dir / "dm_daily_kpis"))
     assert set(kpis_df.columns) == {

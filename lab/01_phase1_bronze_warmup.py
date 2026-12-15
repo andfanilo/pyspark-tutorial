@@ -1,7 +1,7 @@
-"""Phase 1 (Bronze — RDD) — Step 1: Warm-up manipulations on raw HTTP access logs.
+"""Phase 1 (Bronze — RDD) — Étape 1 : Échauffement sur les logs HTTP bruts.
 
-All functions in this module must use PySpark RDD transformations and actions
-(no DataFrames or SparkSQL yet).
+Toutes les fonctions de ce module doivent utiliser uniquement des
+transformations et actions RDD PySpark (pas de DataFrame ni de SparkSQL ici).
 """
 
 from __future__ import annotations
@@ -10,60 +10,61 @@ from pyspark import RDD
 
 
 def count_lines_and_non_empty(rdd: RDD[str]) -> tuple[int, int]:
-    """Count total lines and non-empty lines in a raw text RDD.
+    """Compte le nombre total de lignes et le nombre de lignes non vides d'un RDD texte.
 
-    A line is considered non-empty when ``line.strip() != ""``.
+    Une ligne est considérée non vide lorsque ``line.strip() != ""``.
 
     Args:
-        rdd: RDD of raw log lines read via ``spark.sparkContext.textFile(...)``.
+        rdd: RDD de lignes de log brutes lu via ``spark.sparkContext.textFile(...)``.
 
     Returns:
         Tuple ``(total_lines, non_empty_lines)``.
     """
-    raise NotImplementedError("TODO: implement count_lines_and_non_empty")
+    raise NotImplementedError("À FAIRE : implémenter count_lines_and_non_empty")
 
 
 def extract_status_counts(rdd: RDD[str]) -> dict[int, int]:
-    """Count occurrences of each HTTP status code across valid access log lines.
+    """Compte le nombre d'occurrences de chaque code HTTP sur les lignes valides.
 
-    Empty and malformed lines that do not match the Apache Combined Log format
-    must be ignored.
+    Les lignes vides ou malformées ne correspondant pas au format Apache
+    Combined Log doivent être ignorées.
 
     Args:
-        rdd: RDD of raw log lines.
+        rdd: RDD de lignes de log brutes.
 
     Returns:
-        Dictionary mapping integer HTTP status code (e.g. ``200``, ``404``)
-        to its request count.
+        Dictionnaire associant chaque code HTTP entier (ex. ``200``, ``404``)
+        à son nombre de requêtes.
     """
-    raise NotImplementedError("TODO: implement extract_status_counts")
+    raise NotImplementedError("À FAIRE : implémenter extract_status_counts")
 
 
 def top_n_endpoints(rdd: RDD[str], n: int = 5) -> list[tuple[str, int]]:
-    """Return the top ``n`` requested URL paths from valid access log lines.
+    """Retourne les ``n`` chemins URL les plus demandés parmi les lignes valides.
 
-    Empty and malformed lines must be ignored. Results are sorted by
-    descending count, breaking ties alphabetically by path: ``(-count, path)``.
+    Les lignes vides ou malformées doivent être ignorées. Les résultats sont
+    triés par nombre décroissant, puis par ordre alphabétique sur le chemin en
+    cas d'égalité : ``(-count, path)``.
 
     Args:
-        rdd: RDD of raw log lines.
-        n: Maximum number of ``(path, count)`` pairs to return.
+        rdd: RDD de lignes de log brutes.
+        n: Nombre maximal de paires ``(path, count)`` à retourner.
 
     Returns:
-        List of up to ``n`` tuples ``(path, count)``.
+        Liste d'au plus ``n`` tuples ``(path, count)``.
     """
-    raise NotImplementedError("TODO: implement top_n_endpoints")
+    raise NotImplementedError("À FAIRE : implémenter top_n_endpoints")
 
 
 def unique_ip_count(rdd: RDD[str]) -> int:
-    """Count distinct client IP addresses across valid access log lines.
+    """Compte le nombre d'adresses IP clientes distinctes dans les lignes valides.
 
-    Empty and malformed lines must be ignored.
+    Les lignes vides ou malformées doivent être ignorées.
 
     Args:
-        rdd: RDD of raw log lines.
+        rdd: RDD de lignes de log brutes.
 
     Returns:
-        Number of unique IP addresses.
+        Nombre d'adresses IP uniques.
     """
-    raise NotImplementedError("TODO: implement unique_ip_count")
+    raise NotImplementedError("À FAIRE : implémenter unique_ip_count")

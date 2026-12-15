@@ -1,6 +1,6 @@
-"""Shared SparkSession setup and helpers for the E-Commerce Medallion lab.
+"""Configuration partagée de la SparkSession et utilitaires pour le TP Médaillon E-Commerce.
 
-This file is provided complete — you do not need to modify it.
+Ce fichier est fourni complet — vous n'avez pas besoin de le modifier.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ def _java_executable(java_home: Path) -> Path:
 
 
 def _detect_java_major(java_home: Path) -> int | None:
-    """Return the Java major version for ``java_home``, or ``None`` if invalid."""
+    """Retourne la version majeure Java de ``java_home``, ou ``None`` si invalide."""
     java_bin = _java_executable(java_home)
     if not java_bin.is_file():
         return None
@@ -71,7 +71,7 @@ def _detect_java_major(java_home: Path) -> int | None:
 
 
 def _candidate_java_homes() -> list[Path]:
-    """Build an ordered list of candidate JDK installation directories."""
+    """Construit la liste ordonnée des répertoires JDK candidats."""
     candidates: list[Path] = []
     seen: set[str] = set()
 
@@ -152,7 +152,7 @@ def _candidate_java_homes() -> list[Path]:
 
 
 def resolve_java_home() -> str:
-    """Locate a compatible JDK (17 or 21), export ``JAVA_HOME``, and return it."""
+    """Détecte un JDK compatible (17 ou 21), exporte ``JAVA_HOME`` et le retourne."""
     rejected: list[str] = []
     for candidate in _candidate_java_homes():
         if not candidate.is_dir():
@@ -165,24 +165,25 @@ def resolve_java_home() -> str:
         if major is not None:
             rejected.append(f"{candidate} (Java {major})")
 
-    details = f" Found unsupported JDK(s): {', '.join(rejected)}." if rejected else ""
+    details = f" JDK non pris en charge détecté(s) : {', '.join(rejected)}." if rejected else ""
     raise RuntimeError(
-        "No compatible Java 17 or 21 JDK found."
+        "Aucun JDK Java 17 ou 21 compatible trouvé."
         f"{details}\n"
-        "Install Eclipse Temurin JDK 21 and set JAVA_HOME:\n"
-        "  - Windows (PowerShell): winget install EclipseAdoptium.Temurin.21.JDK\n"
-        "  - macOS (Homebrew):     brew install --cask temurin@21\n"
-        "  - Ubuntu / WSL:         sudo apt install openjdk-21-jdk"
+        "Installez Eclipse Temurin JDK 21 et configurez JAVA_HOME :\n"
+        "  - Windows (PowerShell) : winget install EclipseAdoptium.Temurin.21.JDK\n"
+        "  - macOS (Homebrew) :     brew install --cask temurin@21\n"
+        "  - Ubuntu / WSL :         sudo apt install openjdk-21-jdk"
     )
 
 
 def _install_windows_safe_rdd_take() -> None:
-    """Drain remaining partition items on Windows ``RDD.take()`` / ``first()``.
+    """Consomme le reste de la partition lors de ``RDD.take()`` / ``first()`` sous Windows.
 
-    PySpark's default ``RDD.take()`` stops iterating after ``num`` items, causing
-    ``pyspark.worker`` to exit early with unread bytes in the TCP receive buffer.
-    On Windows, that triggers a TCP RST (``Connection reset by peer``) on
-    partitions larger than the socket buffer (e.g. ``sc.textFile("access.log").take(5)``).
+    Par défaut, ``RDD.take()`` arrête l'itération après ``num`` éléments, ce qui
+    provoque la sortie anticipée du worker Python alors que des octets restent
+    dans le tampon TCP. Sous Windows, cela déclenche un TCP RST
+    (``Connection reset by peer``) sur les partitions plus grandes que le tampon
+    socket (par ex. ``sc.textFile("access.log").take(5)``).
     """
     if getattr(RDD.take, "_lyon2_win_safe", False):
         return
@@ -229,15 +230,15 @@ def get_spark(
     shuffle_partitions: int = 4,
     master: str | None = None,
 ) -> SparkSession:
-    """Create or reuse a local JVM SparkSession configured for this lab.
+    """Crée ou réutilise une SparkSession locale JVM configurée pour ce TP.
 
-    - Validates Java 17 or 21 via :func:`resolve_java_home`.
-    - Pins ``PYSPARK_PYTHON`` and ``PYSPARK_DRIVER_PYTHON`` to ``sys.executable``.
-    - Pins ``spark.sql.session.timeZone`` to ``UTC`` for deterministic dates.
-    - Respects ``SPARK_UI_ENABLED=false`` (used by pytest and automated grading).
-    - Automatically activates ``WindowsSafeLocalFileSystem`` and Windows-safe
-      ``RDD.take()`` on Windows so Plain Parquet and partial RDD reads work
-      without ``winutils.exe`` or ``HADOOP_HOME``.
+    - Vérifie Java 17 ou 21 via :func:`resolve_java_home`.
+    - Fixe ``PYSPARK_PYTHON`` et ``PYSPARK_DRIVER_PYTHON`` sur ``sys.executable``.
+    - Fixe ``spark.sql.session.timeZone`` à ``UTC`` pour des dates déterministes.
+    - Respecte ``SPARK_UI_ENABLED=false`` (utilisé par pytest et la correction).
+    - Active automatiquement ``WindowsSafeLocalFileSystem`` et le correctif
+      ``RDD.take()`` sous Windows pour lire/écrire du Plain Parquet et exécuter
+      des lectures RDD partielles sans ``winutils.exe`` ni ``HADOOP_HOME``.
     """
     resolve_java_home()
     os.environ["PYSPARK_PYTHON"] = sys.executable
@@ -263,8 +264,8 @@ def get_spark(
     if sys.platform == "win32" and os.environ.get("SPARK_DISABLE_WIN_SAFE_FS", "0") != "1":
         if not WIN_SAFE_FS_JAR.is_file():
             raise FileNotFoundError(
-                f"Expected Windows Hadoop shim JAR at {WIN_SAFE_FS_JAR}. "
-                "Re-clone the repository or recompile java/WindowsSafeLocalFileSystem.java."
+                f"JAR Hadoop Windows introuvable à {WIN_SAFE_FS_JAR}. "
+                "Re-clonez le dépôt ou recompilez java/WindowsSafeLocalFileSystem.java."
             )
         builder = builder.config(
             "spark.driver.extraClassPath", str(WIN_SAFE_FS_JAR)
@@ -279,14 +280,15 @@ def get_spark(
 
 
 def load_lab_module(module_stem: str, reload: bool = False) -> ModuleType:
-    """Import a number-prefixed lab module from ``lab/`` safely for Spark workers.
+    """Importe un module préfixé par un numéro dans ``lab/`` pour les workers Spark.
 
-    Registers the loaded module with ``pyspark.cloudpickle.register_pickle_by_value``
-    so top-level functions and module globals (e.g., regex patterns, keyword tuples)
-    serialize cleanly into spawned Spark Python RDD workers.
+    Enregistre le module avec ``pyspark.cloudpickle.register_pickle_by_value``
+    afin que les fonctions de haut niveau et les constantes globales (regex,
+    listes de mots-clés) se sérialisent proprement vers les workers RDD Python.
 
-    Pass ``reload=True`` (e.g., from a playground notebook) to re-execute the
-    file from disk after editing it instead of returning the cached module.
+    Passez ``reload=True`` (par ex. depuis un notebook bac à sable) pour
+    recharger le fichier depuis le disque après modification sans redémarrer
+    le noyau.
     """
     mod_name = f"lab_{module_stem}"
     if not reload and mod_name in sys.modules:
@@ -296,11 +298,11 @@ def load_lab_module(module_stem: str, reload: bool = False) -> ModuleType:
 
     module_path = LAB_DIR / f"{module_stem}.py"
     if not module_path.is_file():
-        raise FileNotFoundError(f"Lab module not found: {module_path}")
+        raise FileNotFoundError(f"Module du TP introuvable : {module_path}")
 
     spec = importlib.util.spec_from_file_location(mod_name, module_path)
     if spec is None or spec.loader is None:
-        raise ImportError(f"Could not create module spec for {module_path}")
+        raise ImportError(f"Impossible de créer le spec d'import pour {module_path}")
 
     mod = importlib.util.module_from_spec(spec)
     sys.modules[mod_name] = mod
@@ -313,14 +315,14 @@ def extract_big_dataset(
     zip_path: Path = BIG_DATA_ZIP,
     dest_dir: Path = BIG_DATA_DIR,
 ) -> Path:
-    """Extract ``data/ecommerce_big.zip`` into ``data/big/`` if not already extracted."""
+    """Décompresse ``data/ecommerce_big.zip`` dans ``data/big/`` si nécessaire."""
     dest_dir = Path(dest_dir)
     if all((dest_dir / name).is_file() for name in EXPECTED_DATA_FILES):
         return dest_dir
 
     zip_path = Path(zip_path)
     if not zip_path.is_file():
-        raise FileNotFoundError(f"Big dataset archive not found: {zip_path}")
+        raise FileNotFoundError(f"Archive du grand jeu de données introuvable : {zip_path}")
 
     dest_dir.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(zip_path, "r") as zf:
@@ -329,15 +331,14 @@ def extract_big_dataset(
 
 
 def resolve_dataset_dir(dataset: str) -> Path:
-    """Return the data directory for ``'sample'`` or ``'big'`` (extracting if needed)."""
+    """Retourne le dossier de données pour ``'sample'`` ou ``'big'`` (en décompressant au besoin)."""
     if dataset == "sample":
         return SAMPLE_DATA_DIR
     if dataset == "big":
         return extract_big_dataset()
-    raise ValueError(f"Unsupported dataset '{dataset}'. Expected 'sample' or 'big'.")
+    raise ValueError(f"Jeu de données non pris en charge '{dataset}'. Attendu : 'sample' ou 'big'.")
 
 
 def worker_serialization_probe(item: str) -> tuple[str, int]:
-    """Top-level helper referencing a module global to verify RDD worker pickling."""
+    """Fonction de haut niveau utilisant une globale pour tester cloudpickle sur les workers RDD."""
     return (item.upper(), len(EXPECTED_DATA_FILES))
-

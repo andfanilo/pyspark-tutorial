@@ -1,4 +1,4 @@
-"""Phase 2 (Silver — SparkSQL) Step 2 tests for lab/05_phase2_silver_pipeline.py."""
+"""Tests Phase 2 (Silver — SparkSQL) Étape 2 pour lab/05_phase2_silver_pipeline.py."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from pyspark.sql.types import (
 
 
 def test_step1_clean_customers(spark: SparkSession, load_lab) -> None:
-    """Step 1 unit test: country normalization, loyalty casing, blank city -> Unknown."""
+    """Test unitaire Étape 1 : normalisation pays, casse fidélité, ville vide -> Unknown."""
     mod = load_lab("05_phase2_silver_pipeline")
     raw = spark.createDataFrame(
         [
@@ -41,7 +41,7 @@ def test_step1_clean_customers(spark: SparkSession, load_lab) -> None:
 
 
 def test_step2_clean_products(spark: SparkSession, load_lab) -> None:
-    """Step 2 unit test: string trimming, type casting, and non-positive price filtering."""
+    """Test unitaire Étape 2 : nettoyage chaînes, types et filtrage des prix <= 0."""
     mod = load_lab("05_phase2_silver_pipeline")
     raw = spark.createDataFrame(
         [
@@ -64,7 +64,7 @@ def test_step2_clean_products(spark: SparkSession, load_lab) -> None:
 
 
 def test_step3_clean_and_enrich_clickstream(spark: SparkSession, load_lab) -> None:
-    """Step 3 unit test: bot removal, timestamp parsing, and LEFT JOIN preservation."""
+    """Test unitaire Étape 3 : filtrage des bots, timestamps et préservation LEFT JOIN."""
     bronze_mod = load_lab("02_phase1_bronze_pipeline")
     silver_mod = load_lab("05_phase2_silver_pipeline")
 
@@ -123,15 +123,15 @@ def test_step3_clean_and_enrich_clickstream(spark: SparkSession, load_lab) -> No
         "loyalty_tier",
     ]
     rows = {r["ip"]: r for r in res.collect()}
-    assert set(rows.keys()) == {"10.0.0.1", "10.0.0.2"}  # bot + bad timestamp removed
-    assert str(rows["10.0.0.1"]["event_date"]) == "2026-01-15"  # UTC preserved
+    assert set(rows.keys()) == {"10.0.0.1", "10.0.0.2"}  # bot et date invalide exclus
+    assert str(rows["10.0.0.1"]["event_date"]) == "2026-01-15"  # date UTC conservée
     assert rows["10.0.0.1"]["department_name"] == "Team Sports"
     assert rows["10.0.0.1"]["customer_country"] == "FR"
-    assert rows["10.0.0.2"]["customer_id"] is None  # anonymous preserved by LEFT JOIN
+    assert rows["10.0.0.2"]["customer_id"] is None  # visite anonyme conservée par LEFT JOIN
 
 
 def test_step4_clean_and_enrich_orders(spark: SparkSession, load_lab) -> None:
-    """Step 4 unit test: dedup, status/discount/price validation, and orders unit_price retention."""
+    """Test unitaire Étape 4 : déduplication, validations et conservation du unit_price de commande."""
     silver_mod = load_lab("05_phase2_silver_pipeline")
 
     raw_orders = spark.createDataFrame(
@@ -205,7 +205,7 @@ def test_step4_clean_and_enrich_orders(spark: SparkSession, load_lab) -> None:
     assert len(rows) == 1
     order = rows[0]
     assert order["order_id"] == "ORD-1"
-    assert order["unit_price"] == 50.0  # preserved from orders.jsonl, NOT 999.99 from products.csv
+    assert order["unit_price"] == 50.0  # issu de orders.jsonl, et NON 999.99 de products.csv
     assert order["discount_pct"] == 0.0
     assert order["net_amount"] == 100.0
     assert str(order["order_date"]) == "2026-01-15"
@@ -216,7 +216,7 @@ def test_pipeline_build_silver_layer_sample(
     load_lab,
     sample_cache,
 ) -> None:
-    """End-to-end Bronze -> Silver pipeline test on data/sample/."""
+    """Test d'intégration Bronze -> Silver sur data/sample/."""
     silver_mod = load_lab("05_phase2_silver_pipeline")
     silver_dir, metrics = sample_cache.ensure_silver()
 
@@ -226,7 +226,7 @@ def test_pipeline_build_silver_layer_sample(
 
     for table in ("silver_customers", "silver_orders", "silver_clickstream"):
         table_dir = silver_dir / table
-        assert list(table_dir.glob("*.parquet")), f"Missing Parquet files for {table}"
+        assert list(table_dir.glob("*.parquet")), f"Fichiers Parquet manquants pour {table}"
 
     orders_df = spark.read.parquet(str(silver_dir / "silver_orders"))
     assert orders_df.count() == orders_df.select("order_id").distinct().count()

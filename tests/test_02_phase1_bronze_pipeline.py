@@ -1,4 +1,4 @@
-"""Phase 1 (Bronze — RDD) Step 2 tests for lab/02_phase1_bronze_pipeline.py."""
+"""Tests Phase 1 (Bronze — RDD) Étape 2 pour lab/02_phase1_bronze_pipeline.py."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ MINI_LOGS: list[str] = [
 
 
 def test_step1_classify_path(load_lab) -> None:
-    """Step 1 unit test: route strings map to (event_type, product_id)."""
+    """Test unitaire Étape 1 : correspondance des chemins URL vers (event_type, product_id)."""
     mod = load_lab("02_phase1_bronze_pipeline")
     assert mod._step1_classify_path("/departments") == ("department_list", None)
     assert mod._step1_classify_path("/department/fitness/categories") == ("category_browse", None)
@@ -32,7 +32,7 @@ def test_step1_classify_path(load_lab) -> None:
 
 
 def test_step2_parse_log_line(load_lab) -> None:
-    """Step 2 unit test: Apache Combined Log line parsing and malformed handling."""
+    """Test unitaire Étape 2 : parsing d'une ligne Apache Combined Log et gestion des erreurs."""
     mod = load_lab("02_phase1_bronze_pipeline")
 
     parsed_view = mod._step2_parse_log_line(MINI_LOGS[0])
@@ -46,7 +46,7 @@ def test_step2_parse_log_line(load_lab) -> None:
     assert parsed_view["event_type"] == "product_view"
     assert parsed_view["product_id"] == 245
 
-    # Public wrapper delegates cleanly to _step2_parse_log_line
+    # La façade publique délègue proprement à _step2_parse_log_line
     assert mod.parse_log_line(MINI_LOGS[1])["event_type"] == "add_to_cart"
 
     parsed_anon = mod._step2_parse_log_line(MINI_LOGS[2])
@@ -61,7 +61,7 @@ def test_step2_parse_log_line(load_lab) -> None:
 
 
 def test_step3_split_valid_and_malformed(spark: SparkSession, load_lab) -> None:
-    """Step 3 unit test: RDD splitting into (valid_records_rdd, malformed_lines_rdd)."""
+    """Test unitaire Étape 3 : séparation RDD en (valid_records_rdd, malformed_lines_rdd)."""
     mod = load_lab("02_phase1_bronze_pipeline")
     raw_rdd = spark.sparkContext.parallelize(MINI_LOGS, numSlices=1)
     valid_rdd, malformed_rdd = mod._step3_split_valid_and_malformed(raw_rdd)
@@ -78,7 +78,7 @@ def test_step4_write_bronze_parquet(
     load_lab,
     tmp_path: Path,
 ) -> None:
-    """Step 4 unit test: write valid Bronze and quarantine Plain Parquet files."""
+    """Test unitaire Étape 4 : écriture des Parquet Bronze et quarantaine."""
     mod = load_lab("02_phase1_bronze_pipeline")
     valid_records = [
         {
@@ -129,7 +129,7 @@ def test_pipeline_build_bronze_clickstream_sample(
     load_lab,
     sample_cache,
 ) -> None:
-    """End-to-end Bronze pipeline test on data/sample/access.log."""
+    """Test d'intégration du pipeline Bronze sur data/sample/access.log."""
     mod = load_lab("02_phase1_bronze_pipeline")
     bronze_dir, quarantine_dir, metrics = sample_cache.ensure_bronze()
 
@@ -138,8 +138,8 @@ def test_pipeline_build_bronze_clickstream_sample(
     assert metrics["malformed_rows"] > 0
     assert metrics["valid_rows"] + metrics["malformed_rows"] == metrics["total_lines"]
 
-    assert list(bronze_dir.glob("*.parquet")), "Bronze Parquet files must be written"
-    assert list(quarantine_dir.glob("*.parquet")), "Quarantine Parquet files must be written"
+    assert list(bronze_dir.glob("*.parquet")), "Les fichiers Parquet Bronze doivent être écrits"
+    assert list(quarantine_dir.glob("*.parquet")), "Les fichiers Parquet de quarantaine doivent être écrits"
 
     bronze_df = spark.read.parquet(str(bronze_dir))
     expected_cols = [field.name for field in mod.BRONZE_SCHEMA.fields]

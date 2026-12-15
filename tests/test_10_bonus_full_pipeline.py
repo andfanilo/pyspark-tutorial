@@ -1,4 +1,4 @@
-"""Final Graded Bonus Challenge tests for lab/10_bonus_full_pipeline.py."""
+"""Tests du défi bonus final noté pour lab/10_bonus_full_pipeline.py."""
 
 from __future__ import annotations
 
@@ -20,14 +20,14 @@ def test_bonus_silver_full_outer_join_edge_cases(
     load_lab,
     tmp_path: Path,
 ) -> None:
-    """Products with clicks-only or orders-only are both retained with safe return_rate."""
+    """Les produits avec clics seuls ou commandes seules sont conservés avec return_rate sûr."""
     mod = load_lab("10_bonus_full_pipeline")
 
     bronze_dir = tmp_path / "bronze_interest"
     spark.createDataFrame(
         [
-            ("C00001", 10, 5, 2),  # clicks + orders
-            ("C00001", 20, 3, 0),  # clicks-only
+            ("C00001", 10, 5, 2),  # clics + commandes
+            ("C00001", 20, 3, 0),  # clics uniquement
         ],
         schema=StructType(
             [
@@ -77,7 +77,7 @@ def test_bonus_gold_clustering_standalone(
     load_lab,
     tmp_path: Path,
 ) -> None:
-    """KMeans clustering and high_return_risk flag work on a small Silver product table."""
+    """Le clustering KMeans et l'indicateur high_return_risk fonctionnent sur une petite table Silver."""
     mod = load_lab("10_bonus_full_pipeline")
     silver_dir = tmp_path / "silver_perf"
     gold_dir = tmp_path / "gold_risk"
@@ -124,7 +124,7 @@ def test_bonus_full_pipeline_end_to_end_sample(
     sample_data_dir: Path,
     tmp_path: Path,
 ) -> None:
-    """Full Mini-Bronze (RDD) -> Mini-Silver (SparkSQL) -> Mini-Gold (KMeans) on data/sample/."""
+    """Pipeline complet Mini-Bronze (RDD) -> Mini-Silver (SparkSQL) -> Mini-Gold (KMeans) sur sample."""
     mod = load_lab("10_bonus_full_pipeline")
     bonus_dir = tmp_path / "bonus"
 
@@ -140,7 +140,7 @@ def test_bonus_full_pipeline_end_to_end_sample(
         "silver_product_performance",
         "gold_product_risk",
     ):
-        assert list((bonus_dir / subdir).glob("*.parquet")), f"Missing Parquet in {subdir}"
+        assert list((bonus_dir / subdir).glob("*.parquet")), f"Parquet manquant dans {subdir}"
 
     bronze_df = spark.read.parquet(str(bonus_dir / "bronze_product_interest"))
     assert set(bronze_df.columns) == {"customer_id", "product_id", "view_count", "cart_count"}

@@ -1,8 +1,9 @@
-"""Phase 3 (Gold — Datamart & ML) — Step 2: Build Gold datamarts and repeat-buyer ML pipeline.
+"""Phase 3 (Gold — Datamart & ML) — Étape 2 : Construction des datamarts Gold et du pipeline ML.
 
-Implement the four private helpers ``_step1``..``_step4`` one by one (testing
-each with ``uv run pytest tests/test_08_phase3_gold_pipeline.py -k step1``
-through ``step4``), then wire them together inside :func:`build_gold_layer`.
+Implémentez d'abord les quatre fonctions auxiliaires privées ``_step1``..``_step4``
+une par une (en testant chacune avec
+``uv run pytest tests/test_08_phase3_gold_pipeline.py -k step1`` jusqu'à ``step4``),
+puis assemblez-les dans :func:`build_gold_layer`.
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ from pathlib import Path
 from pyspark.ml import Pipeline
 from pyspark.sql import DataFrame, SparkSession
 
-# Strictly clickstream + profile features — zero order-derived columns (no target leakage!)
+# Uniquement des variables clickstream + profil client — aucune colonne issue des commandes (zéro fuite de cible !)
 ML_NUMERIC_FEATURES: list[str] = [
     "total_events",
     "product_views",
@@ -36,17 +37,17 @@ def _step1_build_daily_kpis(
     silver_clickstream_df: DataFrame,
     silver_orders_df: DataFrame,
 ) -> DataFrame:
-    """Step 1: Build ``dm_daily_kpis`` via FULL OUTER JOIN on date.
+    """Étape 1 : Construit ``dm_daily_kpis`` via un FULL OUTER JOIN sur la date.
 
-    Combines daily clickstream totals (by ``event_date``) and daily order
-    metrics (by ``order_date``) with zero-filled missing values.
+    Combine les totaux journaliers du clickstream (par ``event_date``) et des
+    commandes (par ``order_date``) en remplaçant les valeurs manquantes par 0.
 
-    Returns columns (ordered by ``kpi_date ASC``):
+    Colonnes retournées (triées par ``kpi_date ASC``) :
     ``kpi_date, total_events, unique_visitors (countDistinct(ip)),
-    completed_orders, total_revenue (round 2), avg_order_value (round 2 or 0.0),
-    return_rate (round(returned / (completed + returned), 4) or 0.0)``.
+    completed_orders, total_revenue (arrondi à 2 déc.), avg_order_value (arrondi à 2 déc. ou 0.0),
+    return_rate (round(returned / (completed + returned), 4) ou 0.0)``.
     """
-    raise NotImplementedError("TODO: implement _step1_build_daily_kpis")
+    raise NotImplementedError("À FAIRE : implémenter _step1_build_daily_kpis")
 
 
 def _step2_build_customer_360(
@@ -54,33 +55,34 @@ def _step2_build_customer_360(
     silver_clickstream_df: DataFrame,
     silver_orders_df: DataFrame,
 ) -> DataFrame:
-    """Step 2: Build ``dm_customer_360`` with ``silver_customers_df`` as LEFT JOIN spine.
+    """Étape 2 : Construit ``dm_customer_360`` avec ``silver_customers_df`` comme socle LEFT JOIN.
 
-    Preserves every customer in ``silver_customers_df`` (zero-filling all
-    clickstream and order metrics), sets ``error_events = count(status >= 400)``,
-    and computes ``is_repeat_buyer = 1 if completed_orders >= 2 else 0``.
+    Conserve tous les clients de ``silver_customers_df`` (en complétant les
+    métriques clickstream et commandes par 0), calcule
+    ``error_events = count(status >= 400)``, et définit
+    ``is_repeat_buyer = 1`` si ``completed_orders >= 2`` sinon ``0``.
 
-    Returns columns:
+    Colonnes retournées :
     ``customer_id, customer_country, loyalty_tier, total_events, product_views,
     add_to_cart_events, checkout_events, error_events, distinct_products_viewed,
     total_bytes_sent, completed_orders, returned_orders, total_spend,
     avg_order_value, is_repeat_buyer``.
     """
-    raise NotImplementedError("TODO: implement _step2_build_customer_360")
+    raise NotImplementedError("À FAIRE : implémenter _step2_build_customer_360")
 
 
 def _step3_build_ml_pipeline() -> Pipeline:
-    """Step 3: Construct an unfitted leak-free PySpark ML ``Pipeline``.
+    """Étape 3 : Construit un ``Pipeline`` PySpark ML non ajusté et sans fuite de cible.
 
-    Stages:
-    1. ``StringIndexer(handleInvalid="keep")`` for each column in
+    Étapes :
+    1. ``StringIndexer(handleInvalid="keep")`` pour chaque colonne de
        :data:`ML_CATEGORICAL_FEATURES`.
-    2. ``OneHotEncoder`` encoding those indexed columns.
-    3. ``VectorAssembler`` combining :data:`ML_NUMERIC_FEATURES` and the
-       one-hot encoded columns into ``"features"`` (zero order-derived leakage!).
+    2. ``OneHotEncoder`` encodant ces colonnes indexées.
+    3. ``VectorAssembler`` assemblant :data:`ML_NUMERIC_FEATURES` et les
+       colonnes encodées dans ``"features"`` (aucune variable de commande !).
     4. ``LogisticRegression(labelCol="is_repeat_buyer", featuresCol="features", maxIter=20)``.
     """
-    raise NotImplementedError("TODO: implement _step3_build_ml_pipeline")
+    raise NotImplementedError("À FAIRE : implémenter _step3_build_ml_pipeline")
 
 
 def _step4_train_and_evaluate_model(
@@ -88,18 +90,18 @@ def _step4_train_and_evaluate_model(
     pipeline: Pipeline,
     seed: int = 42,
 ) -> tuple[DataFrame, float]:
-    """Step 4: Split, fit, evaluate ROC-AUC, and format ``ml_predictions``.
+    """Étape 4 : Sépare train/test, ajuste le modèle, évalue le ROC-AUC et formate ``ml_predictions``.
 
-    - Split ``customer_360_df`` with ``randomSplit([0.8, 0.2], seed=seed)``.
-    - Fit ``pipeline`` on train and transform test.
-    - Evaluate ROC-AUC with
+    - Découper ``customer_360_df`` via ``randomSplit([0.8, 0.2], seed=seed)``.
+    - Ajuster ``pipeline`` sur train puis transformer test.
+    - Évaluer le ROC-AUC avec
       ``BinaryClassificationEvaluator(labelCol="is_repeat_buyer", metricName="areaUnderROC")``.
-    - Extract ``probability_repeat`` via built-in
-      ``pyspark.ml.functions.vector_to_array("probability")[1]`` (no Python UDF).
-    - Return ``(predictions_df, test_auc)`` where ``predictions_df`` has columns
+    - Extraire ``probability_repeat`` via la fonction native
+      ``pyspark.ml.functions.vector_to_array("probability")[1]`` (sans UDF Python).
+    - Retourner ``(predictions_df, test_auc)`` où ``predictions_df`` a les colonnes
       ``customer_id, is_repeat_buyer, prediction, probability_repeat``.
     """
-    raise NotImplementedError("TODO: implement _step4_train_and_evaluate_model")
+    raise NotImplementedError("À FAIRE : implémenter _step4_train_and_evaluate_model")
 
 
 def build_gold_layer(
@@ -107,33 +109,43 @@ def build_gold_layer(
     silver_dir: str | Path,
     gold_output_dir: str | Path,
 ) -> dict[str, int | float]:
-    """Wire Steps 1–4 together and write Gold Plain Parquet tables.
+    """Assemble les étapes 1 à 4 et écrit les tables Plain Parquet Gold.
 
-    Read ``silver_clickstream``, ``silver_orders``, and ``silver_customers``
-    from ``silver_dir``, compose ``_step1``..``_step4``, write
-    ``dm_daily_kpis``, ``dm_customer_360``, and ``ml_predictions`` Plain
-    Parquet directories under ``gold_output_dir``, and return:
+    Lisez ``silver_clickstream``, ``silver_orders`` et ``silver_customers``
+    depuis ``silver_dir``, enchaînez ``_step1``..``_step4``, écrivez
+    ``dm_daily_kpis``, ``dm_customer_360`` et ``ml_predictions`` en Plain
+    Parquet sous ``gold_output_dir``, puis retournez :
     ``{"daily_kpis_rows": int, "customer_360_rows": int,
     "predictions_rows": int, "test_auc": float}``.
     """
-    raise NotImplementedError("TODO: implement build_gold_layer")
+    raise NotImplementedError("À FAIRE : implémenter build_gold_layer")
 
 
 def main() -> None:
-    """CLI entrypoint for running the Phase 3 Gold pipeline."""
+    """Point d'entrée CLI pour exécuter le pipeline Phase 3 Gold."""
     if str(Path(__file__).resolve().parent) not in sys.path:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
     setup = importlib.import_module("00_spark_setup")
 
-    parser = argparse.ArgumentParser(description="Run Phase 3 Gold datamart & ML pipeline.")
+    parser = argparse.ArgumentParser(description="Exécute le pipeline Datamart & ML Phase 3 Gold.")
     parser.add_argument(
         "--dataset",
         choices=("sample", "big"),
         default="sample",
-        help="Dataset to process (default: sample).",
+        help="Jeu de données à traiter (par défaut : sample).",
     )
-    parser.add_argument("--silver-dir", type=Path, default=None, help="Override Silver dir.")
-    parser.add_argument("--output", type=Path, default=None, help="Override Gold output dir.")
+    parser.add_argument(
+        "--silver-dir",
+        type=Path,
+        default=None,
+        help="Remplace le dossier Parquet Silver en entrée.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Remplace le dossier de sortie Gold.",
+    )
     args = parser.parse_args()
 
     out_root = setup.DEFAULT_OUTPUT_DIR / args.dataset
@@ -147,7 +159,7 @@ def main() -> None:
             silver_dir=silver_dir,
             gold_output_dir=gold_out,
         )
-        print(f"Gold pipeline ({args.dataset}) complete: {metrics}")
+        print(f"Pipeline Gold ({args.dataset}) terminé : {metrics}")
     finally:
         spark.stop()
 

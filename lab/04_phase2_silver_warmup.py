@@ -1,4 +1,4 @@
-"""Phase 2 (Silver — SparkSQL) — Step 1: Warm-up with DataFrames and SparkSQL."""
+"""Phase 2 (Silver — SparkSQL) — Étape 1 : Échauffement DataFrames et SparkSQL."""
 
 from __future__ import annotations
 
@@ -6,37 +6,37 @@ from pyspark.sql import DataFrame, SparkSession
 
 
 def summarize_orders_by_status(orders_df: DataFrame) -> DataFrame:
-    """Normalize order statuses and count orders per status.
+    """Normalise les statuts de commande et compte les commandes par statut.
 
-    Normalize ``status`` by trimming whitespace and lowercasing, filter out
-    null or empty statuses, and aggregate counts per status.
+    Normalisez ``status`` en supprimant les espaces superflus et en passant en
+    minuscules, filtrez les statuts nuls ou vides, puis comptez par statut.
 
     Args:
-        orders_df: Raw or cleaned orders DataFrame with a ``status`` column.
+        orders_df: DataFrame de commandes brut ou nettoyé contenant ``status``.
 
     Returns:
-        DataFrame with columns ``["status", "order_count"]`` ordered by
+        DataFrame avec les colonnes ``["status", "order_count"]`` trié par
         ``status ASC``.
     """
-    raise NotImplementedError("TODO: implement summarize_orders_by_status")
+    raise NotImplementedError("À FAIRE : implémenter summarize_orders_by_status")
 
 
 def clean_products_df(products_df: DataFrame) -> DataFrame:
-    """Clean raw products data by trimming strings, casting types, and filtering prices.
+    """Nettoie le catalogue produits : nettoyage des chaînes, types et filtre de prix.
 
-    Rules:
-    - Cast ``product_id`` to ``int`` and ``unit_price`` to ``double``.
-    - Trim leading/trailing whitespace on ``product_name``, ``category_name``,
-      and ``department_name``.
-    - Filter out rows where ``product_id`` is null or ``unit_price <= 0`` (or null).
+    Règles :
+    - Caster ``product_id`` en ``int`` et ``unit_price`` en ``double``.
+    - Supprimer les espaces en début/fin sur ``product_name``, ``category_name``
+      et ``department_name``.
+    - Exclure les lignes dont ``product_id`` est nul ou ``unit_price <= 0`` (ou nul).
 
     Args:
-        products_df: Raw products DataFrame read from ``products.csv``.
+        products_df: DataFrame brut lu depuis ``products.csv``.
 
     Returns:
-        Cleaned products DataFrame.
+        DataFrame produits nettoyé.
     """
-    raise NotImplementedError("TODO: implement clean_products_df")
+    raise NotImplementedError("À FAIRE : implémenter clean_products_df")
 
 
 def revenue_by_department_sql(
@@ -44,22 +44,22 @@ def revenue_by_department_sql(
     orders_df: DataFrame,
     products_df: DataFrame,
 ) -> DataFrame:
-    """Compute completed gross revenue per department using ``spark.sql(...)``.
+    """Calcule le chiffre d'affaires brut complété par département via ``spark.sql(...)``.
 
-    Register temporary views for orders and cleaned products, then execute a
-    SparkSQL query joining completed orders (trimmed/lowercased
-    ``status = 'completed'``, ``quantity > 0``, ``unit_price > 0``) to cleaned
-    products on ``product_id``.
+    Enregistrez des vues temporaires pour les commandes et les produits nettoyés,
+    puis exécutez une requête SparkSQL joignant les commandes complétées
+    (``status`` nettoyé ``= 'completed'``, ``quantity > 0``, ``unit_price > 0``)
+    aux produits nettoyés sur ``product_id``.
 
     ``gross_revenue = round(sum(o.quantity * o.unit_price), 2)``.
 
     Args:
-        spark: Active SparkSession.
-        orders_df: Orders DataFrame.
-        products_df: Products DataFrame (raw or cleaned).
+        spark: SparkSession active.
+        orders_df: DataFrame des commandes.
+        products_df: DataFrame des produits (brut ou nettoyé).
 
     Returns:
-        DataFrame with columns ``["department_name", "gross_revenue", "order_count"]``
-        ordered by ``gross_revenue DESC, department_name ASC``.
+        DataFrame avec les colonnes ``["department_name", "gross_revenue", "order_count"]``
+        trié par ``gross_revenue DESC, department_name ASC``.
     """
-    raise NotImplementedError("TODO: implement revenue_by_department_sql")
+    raise NotImplementedError("À FAIRE : implémenter revenue_by_department_sql")
