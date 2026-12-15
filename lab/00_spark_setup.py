@@ -260,7 +260,10 @@ def get_spark(
         .config("spark.driver.memory", os.environ.get("SPARK_DRIVER_MEMORY", "2g"))
     )
 
-    if sys.platform == "win32" and os.environ.get("SPARK_DISABLE_WIN_SAFE_FS", "0") != "1":
+    if (
+        sys.platform == "win32"
+        and os.environ.get("SPARK_DISABLE_WIN_SAFE_FS", "0") != "1"
+    ):
         if not WIN_SAFE_FS_JAR.is_file():
             raise FileNotFoundError(
                 f"Expected Windows Hadoop shim JAR at {WIN_SAFE_FS_JAR}. "
@@ -340,4 +343,3 @@ def resolve_dataset_dir(dataset: str) -> Path:
 def worker_serialization_probe(item: str) -> tuple[str, int]:
     """Top-level helper referencing a module global to verify RDD worker pickling."""
     return (item.upper(), len(EXPECTED_DATA_FILES))
-

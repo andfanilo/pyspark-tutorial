@@ -61,7 +61,9 @@ def test_bonus_silver_full_outer_join_edge_cases(
     )
 
     silver_dir = tmp_path / "silver_perf"
-    rows_written = mod.build_silver_product_performance(spark, bronze_dir, raw_dir, silver_dir)
+    rows_written = mod.build_silver_product_performance(
+        spark, bronze_dir, raw_dir, silver_dir
+    )
     assert rows_written == 3
 
     by_pid = {r["product_id"]: r for r in spark.read.parquet(str(silver_dir)).collect()}
@@ -140,10 +142,17 @@ def test_bonus_full_pipeline_end_to_end_sample(
         "silver_product_performance",
         "gold_product_risk",
     ):
-        assert list((bonus_dir / subdir).glob("*.parquet")), f"Missing Parquet in {subdir}"
+        assert list((bonus_dir / subdir).glob("*.parquet")), (
+            f"Missing Parquet in {subdir}"
+        )
 
     bronze_df = spark.read.parquet(str(bonus_dir / "bronze_product_interest"))
-    assert set(bronze_df.columns) == {"customer_id", "product_id", "view_count", "cart_count"}
+    assert set(bronze_df.columns) == {
+        "customer_id",
+        "product_id",
+        "view_count",
+        "cart_count",
+    }
     assert bronze_df.filter(F.col("customer_id").isNull()).count() == 0
 
     gold_df = spark.read.parquet(str(bonus_dir / "gold_product_risk"))
@@ -163,9 +172,16 @@ def test_bonus_full_pipeline_end_to_end_sample(
         "high_return_risk",
     }.issubset(set(gold_df.columns))
 
-    clusters = {r["cluster_id"] for r in gold_df.select("cluster_id").distinct().collect()}
+    clusters = {
+        r["cluster_id"] for r in gold_df.select("cluster_id").distinct().collect()
+    }
     assert clusters == {0, 1, 2}
 
     flagged = gold_df.filter(F.col("high_return_risk") == 1)
     assert flagged.count() >= 1
-    assert flagged.filter((F.col("return_rate") < 0.15) | (F.col("returned_units") < 1)).count() == 0
+    assert (
+        flagged.filter(
+            (F.col("return_rate") < 0.15) | (F.col("returned_units") < 1)
+        ).count()
+        == 0
+    )

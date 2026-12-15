@@ -27,7 +27,14 @@ def test_step1_clean_customers(spark: SparkSession, load_lab) -> None:
         ["customer_id", "email", "country", "city", "signup_date", "loyalty_tier"],
     )
     res = mod._step1_clean_customers(raw)
-    assert res.columns == ["customer_id", "email", "country", "city", "signup_date", "loyalty_tier"]
+    assert res.columns == [
+        "customer_id",
+        "email",
+        "country",
+        "city",
+        "signup_date",
+        "loyalty_tier",
+    ]
     assert dict(res.dtypes)["signup_date"] == "date"
 
     by_id = {r["customer_id"]: r for r in res.collect()}
@@ -49,7 +56,14 @@ def test_step2_clean_products(spark: SparkSession, load_lab) -> None:
             ("-1", "Bad Negative", "None", "None", "-10.0", "false"),
             ("99999", "Bad Zero", "None", "None", "0.0", "false"),
         ],
-        ["product_id", "product_name", "category_name", "department_name", "unit_price", "is_active"],
+        [
+            "product_id",
+            "product_name",
+            "category_name",
+            "department_name",
+            "unit_price",
+            "is_active",
+        ],
     )
     res = mod._step2_clean_products(raw)
     assert res.count() == 1
@@ -70,10 +84,58 @@ def test_step3_clean_and_enrich_clickstream(spark: SparkSession, load_lab) -> No
 
     bronze_df = spark.createDataFrame(
         [
-            ("10.0.0.1", "C00001", "15/Jan/2026:23:30:00 +0000", "GET", "/product/10", 200, 1000, "-", "Mozilla/5.0 Chrome/120.0", "product_view", 10),
-            ("10.0.0.2", None, "15/Jan/2026:12:05:00 +0000", "GET", "/departments", 200, 500, "-", "Mozilla/5.0 Firefox/121.0", "department_list", None),
-            ("45.33.12.10", None, "15/Jan/2026:12:06:00 +0000", "GET", "/product/10", 404, 120, "-", "Googlebot/2.1", "product_view", 10),
-            ("10.0.0.3", "C00001", "not-a-date", "GET", "/checkout", 200, 300, "-", "Mozilla/5.0 Chrome/120.0", "checkout", None),
+            (
+                "10.0.0.1",
+                "C00001",
+                "15/Jan/2026:23:30:00 +0000",
+                "GET",
+                "/product/10",
+                200,
+                1000,
+                "-",
+                "Mozilla/5.0 Chrome/120.0",
+                "product_view",
+                10,
+            ),
+            (
+                "10.0.0.2",
+                None,
+                "15/Jan/2026:12:05:00 +0000",
+                "GET",
+                "/departments",
+                200,
+                500,
+                "-",
+                "Mozilla/5.0 Firefox/121.0",
+                "department_list",
+                None,
+            ),
+            (
+                "45.33.12.10",
+                None,
+                "15/Jan/2026:12:06:00 +0000",
+                "GET",
+                "/product/10",
+                404,
+                120,
+                "-",
+                "Googlebot/2.1",
+                "product_view",
+                10,
+            ),
+            (
+                "10.0.0.3",
+                "C00001",
+                "not-a-date",
+                "GET",
+                "/checkout",
+                200,
+                300,
+                "-",
+                "Mozilla/5.0 Chrome/120.0",
+                "checkout",
+                None,
+            ),
         ],
         schema=bronze_mod.BRONZE_SCHEMA,
     )
@@ -136,11 +198,61 @@ def test_step4_clean_and_enrich_orders(spark: SparkSession, load_lab) -> None:
 
     raw_orders = spark.createDataFrame(
         [
-            ("ORD-1", "C00001", 10, 2, 50.0, None, "2026-01-15T23:30:00Z", " COMPLETED ", "card"),
-            ("ORD-1", "C00001", 10, 2, 50.0, None, "2026-01-15T23:30:00Z", " COMPLETED ", "card"),
-            ("ORD-BAD-DISC", "C00001", 10, 1, 50.0, 1.5, "2026-01-15T10:00:00Z", "completed", "card"),
-            ("ORD-ORPHAN", "C999999", 10, 1, 50.0, 0.0, "2026-01-15T10:00:00Z", "completed", "card"),
-            ("ORD-BAD-TS", "C00001", 10, 1, 50.0, 0.0, "not-a-timestamp", "completed", "card"),
+            (
+                "ORD-1",
+                "C00001",
+                10,
+                2,
+                50.0,
+                None,
+                "2026-01-15T23:30:00Z",
+                " COMPLETED ",
+                "card",
+            ),
+            (
+                "ORD-1",
+                "C00001",
+                10,
+                2,
+                50.0,
+                None,
+                "2026-01-15T23:30:00Z",
+                " COMPLETED ",
+                "card",
+            ),
+            (
+                "ORD-BAD-DISC",
+                "C00001",
+                10,
+                1,
+                50.0,
+                1.5,
+                "2026-01-15T10:00:00Z",
+                "completed",
+                "card",
+            ),
+            (
+                "ORD-ORPHAN",
+                "C999999",
+                10,
+                1,
+                50.0,
+                0.0,
+                "2026-01-15T10:00:00Z",
+                "completed",
+                "card",
+            ),
+            (
+                "ORD-BAD-TS",
+                "C00001",
+                10,
+                1,
+                50.0,
+                0.0,
+                "not-a-timestamp",
+                "completed",
+                "card",
+            ),
         ],
         [
             "order_id",
@@ -205,7 +317,9 @@ def test_step4_clean_and_enrich_orders(spark: SparkSession, load_lab) -> None:
     assert len(rows) == 1
     order = rows[0]
     assert order["order_id"] == "ORD-1"
-    assert order["unit_price"] == 50.0  # preserved from orders.jsonl, NOT 999.99 from products.csv
+    assert (
+        order["unit_price"] == 50.0
+    )  # preserved from orders.jsonl, NOT 999.99 from products.csv
     assert order["discount_pct"] == 0.0
     assert order["net_amount"] == 100.0
     assert str(order["order_date"]) == "2026-01-15"
@@ -233,10 +347,17 @@ def test_pipeline_build_silver_layer_sample(
     statuses = {r["status"] for r in orders_df.select("status").distinct().collect()}
     assert statuses.issubset(set(silver_mod.VALID_ORDER_STATUSES))
     assert (
-        orders_df.filter((F.col("discount_pct") < 0.0) | (F.col("discount_pct") > 0.9)).count()
+        orders_df.filter(
+            (F.col("discount_pct") < 0.0) | (F.col("discount_pct") > 0.9)
+        ).count()
         == 0
     )
 
     customers_df = spark.read.parquet(str(silver_dir / "silver_customers"))
     assert customers_df.filter(F.col("country") == "FRANCE").count() == 0
-    assert customers_df.filter(F.col("city").isNull() | (F.trim(F.col("city")) == "")).count() == 0
+    assert (
+        customers_df.filter(
+            F.col("city").isNull() | (F.trim(F.col("city")) == "")
+        ).count()
+        == 0
+    )

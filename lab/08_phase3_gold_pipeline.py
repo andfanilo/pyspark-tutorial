@@ -125,15 +125,21 @@ def main() -> None:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
     setup = importlib.import_module("00_spark_setup")
 
-    parser = argparse.ArgumentParser(description="Run Phase 3 Gold datamart & ML pipeline.")
+    parser = argparse.ArgumentParser(
+        description="Run Phase 3 Gold datamart & ML pipeline."
+    )
     parser.add_argument(
         "--dataset",
         choices=("sample", "big"),
         default="sample",
         help="Dataset to process (default: sample).",
     )
-    parser.add_argument("--silver-dir", type=Path, default=None, help="Override Silver dir.")
-    parser.add_argument("--output", type=Path, default=None, help="Override Gold output dir.")
+    parser.add_argument(
+        "--silver-dir", type=Path, default=None, help="Override Silver dir."
+    )
+    parser.add_argument(
+        "--output", type=Path, default=None, help="Override Gold output dir."
+    )
     args = parser.parse_args()
 
     out_root = setup.DEFAULT_OUTPUT_DIR / args.dataset

@@ -33,7 +33,9 @@ def test_warmup_clean_products_df(
     sample_data_dir: Path,
 ) -> None:
     mod = load_lab("04_phase2_silver_warmup")
-    raw_products = spark.read.option("header", True).csv(str(sample_data_dir / "products.csv"))
+    raw_products = spark.read.option("header", True).csv(
+        str(sample_data_dir / "products.csv")
+    )
     cleaned = mod.clean_products_df(raw_products)
 
     assert cleaned.count() == 1000
@@ -54,7 +56,9 @@ def test_warmup_revenue_by_department_sql(
 ) -> None:
     mod = load_lab("04_phase2_silver_warmup")
     raw_orders = spark.read.json(str(sample_data_dir / "orders.jsonl"))
-    raw_products = spark.read.option("header", True).csv(str(sample_data_dir / "products.csv"))
+    raw_products = spark.read.option("header", True).csv(
+        str(sample_data_dir / "products.csv")
+    )
     res = mod.revenue_by_department_sql(spark, raw_orders, raw_products)
 
     assert res.columns == ["department_name", "gross_revenue", "order_count"]

@@ -115,7 +115,13 @@ def test_challenge_top_product_per_department(spark: SparkSession, load_lab) -> 
     df = spark.createDataFrame(
         [
             ("Fitness", 10, "Mat", 100.0, "completed"),
-            ("Fitness", 20, "Bike", 100.0, "completed"),  # tie -> smaller product_id wins
+            (
+                "Fitness",
+                20,
+                "Bike",
+                100.0,
+                "completed",
+            ),  # tie -> smaller product_id wins
             ("Fitness", 30, "Bench", 500.0, "returned"),  # ignored
             ("Golf", 5, "Putter", 80.0, "completed"),
             ("Golf", 5, "Putter", 45.5, "completed"),
@@ -124,7 +130,12 @@ def test_challenge_top_product_per_department(spark: SparkSession, load_lab) -> 
         schema=schema,
     )
     res = mod.top_product_per_department(df)
-    assert res.columns == ["department_name", "product_id", "product_name", "total_revenue"]
+    assert res.columns == [
+        "department_name",
+        "product_id",
+        "product_name",
+        "total_revenue",
+    ]
     rows = [
         (r["department_name"], r["product_id"], r["product_name"], r["total_revenue"])
         for r in res.collect()

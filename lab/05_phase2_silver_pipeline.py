@@ -129,16 +129,24 @@ def main() -> None:
         sys.path.insert(0, str(Path(__file__).resolve().parent))
     setup = importlib.import_module("00_spark_setup")
 
-    parser = argparse.ArgumentParser(description="Run Phase 2 Silver SparkSQL pipeline.")
+    parser = argparse.ArgumentParser(
+        description="Run Phase 2 Silver SparkSQL pipeline."
+    )
     parser.add_argument(
         "--dataset",
         choices=("sample", "big"),
         default="sample",
         help="Dataset to process (default: sample).",
     )
-    parser.add_argument("--bronze-dir", type=Path, default=None, help="Override Bronze Parquet dir.")
-    parser.add_argument("--raw-dir", type=Path, default=None, help="Override raw data dir.")
-    parser.add_argument("--output", type=Path, default=None, help="Override Silver output dir.")
+    parser.add_argument(
+        "--bronze-dir", type=Path, default=None, help="Override Bronze Parquet dir."
+    )
+    parser.add_argument(
+        "--raw-dir", type=Path, default=None, help="Override raw data dir."
+    )
+    parser.add_argument(
+        "--output", type=Path, default=None, help="Override Silver output dir."
+    )
     args = parser.parse_args()
 
     raw_dir = args.raw_dir or setup.resolve_dataset_dir(args.dataset)

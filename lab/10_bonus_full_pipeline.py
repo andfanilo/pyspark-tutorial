@@ -162,8 +162,12 @@ def main() -> None:
         default="sample",
         help="Dataset to process (default: sample).",
     )
-    parser.add_argument("--raw-dir", type=Path, default=None, help="Override raw data dir.")
-    parser.add_argument("--output", type=Path, default=None, help="Override bonus output dir.")
+    parser.add_argument(
+        "--raw-dir", type=Path, default=None, help="Override raw data dir."
+    )
+    parser.add_argument(
+        "--output", type=Path, default=None, help="Override bonus output dir."
+    )
     args = parser.parse_args()
 
     raw_dir = args.raw_dir or setup.resolve_dataset_dir(args.dataset)

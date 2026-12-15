@@ -77,7 +77,9 @@ def test_sparksql_and_plain_parquet_roundtrip(
 
     parquet_dir = tmp_path / "plain_parquet"
     agg.write.mode("overwrite").parquet(str(parquet_dir))
-    assert list(parquet_dir.glob("*.parquet")), "Expected at least one .parquet part file"
+    assert list(parquet_dir.glob("*.parquet")), (
+        "Expected at least one .parquet part file"
+    )
 
     reloaded = spark.read.parquet(str(parquet_dir)).orderBy("dept").collect()
     assert [(r["dept"], r["total"]) for r in reloaded] == [
@@ -109,8 +111,12 @@ def test_playground_notebooks_valid_and_clean() -> None:
         nb_path = nb_dir / filename
         assert nb_path.is_file(), f"Missing playground notebook: {nb_path}"
         raw_text = nb_path.read_text(encoding="utf-8")
-        assert "nbgrader" not in raw_text.lower(), f"Found nbgrader metadata in {filename}"
-        assert ".toPandas(" not in raw_text, f"Found forbidden .toPandas() in {filename}"
+        assert "nbgrader" not in raw_text.lower(), (
+            f"Found nbgrader metadata in {filename}"
+        )
+        assert ".toPandas(" not in raw_text, (
+            f"Found forbidden .toPandas() in {filename}"
+        )
 
         data = json.loads(raw_text)
         assert data.get("nbformat") == 4

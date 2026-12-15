@@ -142,8 +142,12 @@ def main() -> None:
         default="sample",
         help="Dataset to process (default: sample).",
     )
-    parser.add_argument("--input", type=Path, default=None, help="Override raw access.log path.")
-    parser.add_argument("--output", type=Path, default=None, help="Override Bronze Parquet dir.")
+    parser.add_argument(
+        "--input", type=Path, default=None, help="Override raw access.log path."
+    )
+    parser.add_argument(
+        "--output", type=Path, default=None, help="Override Bronze Parquet dir."
+    )
     parser.add_argument(
         "--quarantine",
         type=Path,

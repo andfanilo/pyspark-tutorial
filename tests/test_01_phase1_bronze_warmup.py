@@ -43,7 +43,9 @@ def test_warmup_top_n_endpoints(spark: SparkSession, load_lab) -> None:
     ]
 
 
-def test_warmup_unique_ip_count(spark: SparkSession, load_lab, sample_data_dir: Path) -> None:
+def test_warmup_unique_ip_count(
+    spark: SparkSession, load_lab, sample_data_dir: Path
+) -> None:
     mod = load_lab("01_phase1_bronze_warmup")
     mini_rdd = spark.sparkContext.parallelize(MINI_LOGS, numSlices=1)
     assert mod.unique_ip_count(mini_rdd) == 3

@@ -72,10 +72,18 @@ def test_step1_build_daily_kpis(spark: SparkSession, load_lab) -> None:
     assert d1["avg_order_value"] == 75.0 and d1["return_rate"] == round(1 / 3, 4)
 
     d2 = by_day[date(2026, 1, 2)]
-    assert d2["completed_orders"] == 0 and d2["avg_order_value"] == 0.0 and d2["return_rate"] == 0.0
+    assert (
+        d2["completed_orders"] == 0
+        and d2["avg_order_value"] == 0.0
+        and d2["return_rate"] == 0.0
+    )
 
     d3 = by_day[date(2026, 1, 3)]
-    assert d3["total_events"] == 0 and d3["completed_orders"] == 1 and d3["total_revenue"] == 80.0
+    assert (
+        d3["total_events"] == 0
+        and d3["completed_orders"] == 1
+        and d3["total_revenue"] == 80.0
+    )
 
 
 def test_step2_build_customer_360(spark: SparkSession, load_lab) -> None:
@@ -164,8 +172,16 @@ def test_step3_build_ml_pipeline(load_lab) -> None:
     assert len(assemblers) == 1
     input_cols = set(assemblers[0].getInputCols())
     # Ensure zero order-derived target leakage in the feature assembler
-    forbidden = {"completed_orders", "returned_orders", "total_spend", "avg_order_value", "is_repeat_buyer"}
-    assert input_cols.isdisjoint(forbidden), f"Target leakage detected: {input_cols & forbidden}"
+    forbidden = {
+        "completed_orders",
+        "returned_orders",
+        "total_spend",
+        "avg_order_value",
+        "is_repeat_buyer",
+    }
+    assert input_cols.isdisjoint(forbidden), (
+        f"Target leakage detected: {input_cols & forbidden}"
+    )
     assert set(mod.ML_NUMERIC_FEATURES).issubset(input_cols)
 
 
@@ -209,7 +225,12 @@ def test_step4_train_and_evaluate_model(spark: SparkSession, load_lab) -> None:
     pipeline = mod._step3_build_ml_pipeline()
     preds_df, auc = mod._step4_train_and_evaluate_model(df, pipeline, seed=42)
 
-    assert preds_df.columns == ["customer_id", "is_repeat_buyer", "prediction", "probability_repeat"]
+    assert preds_df.columns == [
+        "customer_id",
+        "is_repeat_buyer",
+        "prediction",
+        "probability_repeat",
+    ]
     assert preds_df.count() > 0
     assert 0.8 <= auc <= 1.0
     assert (
@@ -235,7 +256,9 @@ def test_pipeline_build_gold_layer_sample(
     assert metrics["test_auc"] >= 0.70
 
     for table in ("dm_daily_kpis", "dm_customer_360", "ml_predictions"):
-        assert list((gold_dir / table).glob("*.parquet")), f"Missing Parquet for {table}"
+        assert list((gold_dir / table).glob("*.parquet")), (
+            f"Missing Parquet for {table}"
+        )
 
     kpis_df = spark.read.parquet(str(gold_dir / "dm_daily_kpis"))
     assert set(kpis_df.columns) == {
@@ -247,7 +270,12 @@ def test_pipeline_build_gold_layer_sample(
         "avg_order_value",
         "return_rate",
     }
-    assert kpis_df.filter((F.col("return_rate") < 0.0) | (F.col("return_rate") > 1.0)).count() == 0
+    assert (
+        kpis_df.filter(
+            (F.col("return_rate") < 0.0) | (F.col("return_rate") > 1.0)
+        ).count()
+        == 0
+    )
 
     c360_df = spark.read.parquet(str(gold_dir / "dm_customer_360"))
     assert c360_df.count() == 300
