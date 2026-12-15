@@ -1,9 +1,12 @@
-__pycache__
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# nbgrader
-.nbgrader.log
-
-.vscode
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+output/
+data/big/
+spark-warehouse/
+metastore_db/
+derby.log
+*.egg-info/

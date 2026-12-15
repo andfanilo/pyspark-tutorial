@@ -1,15 +1,21 @@
 [project]
 name = "pyspark-tutorial"
-version = "0.1.0"
-description = "Pyspark tutorial student assignments"
+version = "0.2.0"
+description = "Lyon 2 M2 SISE — Local E-Commerce Medallion PySpark Lab"
 readme = "README.md"
-requires-python = ">=3.10,<3.11"
+requires-python = ">=3.12,<3.13"
 dependencies = [
-    "bokeh>=3.7.3",
-    "jupyter>=1.1.1",
-    "numpy>=2.2.6",
-    "pandas>=2.3.1",
-    "psutil>=7.0.0",
-    "pyspark[sql]>=4.2.0",
-    "seaborn>=0.13.2",
+    "numpy>=2.0",
+    "pyspark>=4.2.0,<5",
 ]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+    "pytest>=8.3",
+    "ruff>=0.9",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

@@ -1,61 +1,109 @@
-# Pyspark tutorial
+# PySpark E-Commerce Medallion Lab (`pyspark-tutorial`)
 
-Welcome to the Pyspark tutorial section.
+Local PySpark medallion pipeline project for **Lyon 2 Master 2 SISE — TD 2 (Spark)**, built as a plain Python `uv` project with `pytest` for VS Code.
 
-The courses comprises of 4 folders containing notebooks. Folders and notebooks are sorted in order of difficulty given their name, so you should follow the numerotation. For example, you should finish all notebooks in `1-beginner` before starting `2-novice`. Likewise, when doing `2-novice` finish the `1-...` notebook before doing `2-...`.
+Follow the full lab instructions in the [Spark tutorial](https://andfanilo.github.io/lyon2/spark/).
 
-Inside each notebook, we have documented a number of questions and unimplemented code cells answering the question, followed by a code cell which acts as test cases for the function called `Graded cell`. Your submission will be graded on how many test cases you pass given your implementation of the previous function. 
+## Prerequisites
 
-**PS**: The instructor has hidden test cases on his side so don't try to circumvent the system by just returning the expected value in your method.
+- **Java 21 (or 17)** — Eclipse Temurin JDK (`JAVA_HOME` configured)
+- **`uv`** — manages Python 3.12 and project dependencies automatically
+- **VS Code** with the Python extension (and optional Jupyter extension for `notebooks/`)
 
-## Setup
-
-Follow the [Spark tutorial setup](https://andfanilo.github.io/lyon2/spark/). It shows how to install Java 17 or 21 and set `JAVA_HOME`, install the environment with `uv sync`, and open the notebooks in JupyterLab or VS Code.
-
-In short, once Java is installed:
+## Quick Start
 
 ```sh
 uv sync
-uv run jupyter lab
+uv run pytest tests/test_00_setup.py
 ```
 
-You don't need to install Python or set `PYSPARK_PYTHON`. `uv` downloads the Python version in `pyproject.toml`, and the Spark setup cell at the top of each notebook sets `PYSPARK_PYTHON` for you. Always run that cell first.
+If `test_00_setup.py` passes, your local JVM PySpark setup (including Plain Parquet writes on Windows, macOS, and Linux) is ready.
 
-> **Note on the Python version:** this project is pinned to Python 3.10. On Windows, PySpark's Python worker crashes on Python 3.11 and above when an RDD is only partially read (`take()`, `first()`, and the MLlib exercise in `3-advanced`). `uv` enforces the pin, so don't override it.
-
-### Run it in Docker instead
-
-Run the tutorial in a Docker container:
+Run the full test suite as you work through each phase:
 
 ```sh
-docker run -it --rm -p 8888:8888 -p 4040:4040 -v "[path_to_your_tutorial_folder]:/home/jovyan/work" jupyter/pyspark-notebook
+uv run pytest
 ```
 
-## Submit
+## Project Layout
 
-At the end of the course, send your assignments by email to the instructor.
+- **`lab/` (graded):** All graded implementations live here and are verified via `uv run pytest`.
+- **`notebooks/` (optional playground — ungraded):** Interactive VS Code scratchpad notebooks pre-wired with `00_spark_setup` (`ipykernel` is included in `.venv`) so you can inspect data and prototype Spark expressions before moving your code into `lab/`.
 
-**BEFORE SENDING:**
-
-- Check that your Jupyter notebook runs from start to finish when you run it from top to bottom, using `Kernel > Restart & Run All`. Clean up all unecessary cells. Your grade is based on how far the execution of the notebook goes from top to bottom without me going in.
-- Don't rename the files, and preserve the folder structure when sending the zipped project, even if you did not complete the notebook. It should look like:
-
+```text
+pyspark-tutorial/
+├── data/
+│   ├── sample/                               # Small deterministic dataset for fast iteration & pytest
+│   └── ecommerce_big.zip                     # Larger zipped archive (~26 MB zipped) for full pipeline runs
+├── java/
+│   ├── WindowsSafeLocalFileSystem.java       # Pure-Java Hadoop LocalFileSystem shim for Windows
+│   └── win-safe-fs.jar                       # Pre-compiled JAR loaded automatically on Windows
+├── lab/                                      # GRADED Python modules
+│   ├── 00_spark_setup.py                     # Provided SparkSession & helper utilities
+│   ├── 01_phase1_bronze_warmup.py            # Phase 1 (Bronze, RDD) — Step 1: Warm-up
+│   ├── 02_phase1_bronze_pipeline.py          # Phase 1 (Bronze, RDD) — Step 2: Pipeline (_step1.._step4 + build)
+│   ├── 03_phase1_bronze_challenge.py         # Phase 1 (Bronze, RDD) — Step 3: Mini graded challenge
+│   ├── 04_phase2_silver_warmup.py            # Phase 2 (Silver, SparkSQL) — Step 1: Warm-up
+│   ├── 05_phase2_silver_pipeline.py          # Phase 2 (Silver, SparkSQL) — Step 2: Pipeline (_step1.._step4 + build)
+│   ├── 06_phase2_silver_challenge.py         # Phase 2 (Silver, SparkSQL) — Step 3: Mini graded challenge
+│   ├── 07_phase3_gold_warmup.py              # Phase 3 (Gold, Datamart & ML) — Step 1: Warm-up
+│   ├── 08_phase3_gold_pipeline.py            # Phase 3 (Gold, Datamart & ML) — Step 2: Pipeline (_step1.._step4 + build)
+│   ├── 09_phase3_gold_challenge.py           # Phase 3 (Gold, Datamart & ML) — Step 3: Mini graded challenge
+│   └── 10_bonus_full_pipeline.py             # Final graded bonus challenge (full Bronze -> Silver -> Gold)
+├── notebooks/                                # OPTIONAL interactive VS Code scratchpads (ungraded)
+│   ├── 01_phase1_bronze_rdd_playground.ipynb
+│   ├── 02_phase2_silver_sql_playground.ipynb
+│   └── 03_phase3_gold_ml_playground.ipynb
+└── tests/                                    # 1-to-1 pytest suite matching lab/00_..10_
+    ├── conftest.py
+    ├── test_00_setup.py
+    ├── test_01_phase1_bronze_warmup.py
+    ├── test_02_phase1_bronze_pipeline.py
+    ├── test_03_phase1_bronze_challenge.py
+    ├── test_04_phase2_silver_warmup.py
+    ├── test_05_phase2_silver_pipeline.py
+    ├── test_06_phase2_silver_challenge.py
+    ├── test_07_phase3_gold_warmup.py
+    ├── test_08_phase3_gold_pipeline.py
+    ├── test_09_phase3_gold_challenge.py
+    └── test_10_bonus_full_pipeline.py
 ```
-├── 1-beginner
-│   └── 1-Initiation.ipynb
-├── 2-novice
-│   ├── FL_insurance.csv
-│   ├── 1-Initiation-RDD.ipynb
-│   └── 2-Pagerank-RDD.ipynb
-└── 3-advanced
-    ├── FL_insurance.csv
-    ├── titanic.csv
-    ├── 1-Initiation-SparkSQL.ipynb
-    └── 2-Advanced-SQL-and-ML.ipynb
+
+## Running Tests Incrementally
+
+Each pipeline file (`02_`, `05_`, `08_`) is broken into four private helper steps (`_step1`..`_step4`) that you can test one by one before wiring the top-level pipeline function:
+
+```sh
+uv run pytest tests/test_02_phase1_bronze_pipeline.py -k step1
+uv run pytest tests/test_02_phase1_bronze_pipeline.py -k step2
+uv run pytest tests/test_02_phase1_bronze_pipeline.py
 ```
 
-# Contributing guide
+## Running the Pipelines
 
-This repo is generated from a private [nbgrader](https://nbgrader.readthedocs.io) project with the solutions to the problems, which I use to autograde the students solutions.
+Run on the sample dataset (default):
 
-You may create a pull request with the change in the notebook so I copy-paste it in the private repo and overwrite the files. It is normal if I close and don't merge your PR while overwriting the file with your change. Hopefully I find a better way to regenerate the release folder.
+```sh
+uv run python lab/02_phase1_bronze_pipeline.py --dataset sample
+uv run python lab/05_phase2_silver_pipeline.py --dataset sample
+uv run python lab/08_phase3_gold_pipeline.py --dataset sample
+uv run python lab/10_bonus_full_pipeline.py --dataset sample
+```
+
+Run on the larger archive (unpacked automatically into `data/big/` on first run):
+
+```sh
+uv run python lab/02_phase1_bronze_pipeline.py --dataset big
+uv run python lab/05_phase2_silver_pipeline.py --dataset big
+uv run python lab/08_phase3_gold_pipeline.py --dataset big
+uv run python lab/10_bonus_full_pipeline.py --dataset big
+```
+
+## Hand-in
+
+Before zipping your work:
+
+1. Make sure your final code is in `lab/` (not only in `notebooks/`).
+2. Run `uv run pytest` and verify your passing tests.
+3. Compress only `lab/`, `tests/`, `pyproject.toml`, `uv.lock`, and `README.md` into `spark-<lastname>-<firstname>.zip`.
+4. Do **not** include `.venv/`, `notebooks/`, `output/`, `data/big/`, or `data/ecommerce_big.zip`.

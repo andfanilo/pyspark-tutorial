@@ -1,0 +1,1003 @@
+product_id,product_name,category_name,department_name,unit_price,is_active
+245,Team Sports Football Item 245,Football,Team Sports,1999.99,true
+103,Team Sports Soccer Item 103,Soccer,Team Sports,1799.99,true
+236,Team Sports Baseball & Softball Item 236,Baseball & Softball,Team Sports,1799.99,true
+533,Team Sports Basketball Item 533,Basketball,Team Sports,1799.99,false
+1085,Team Sports Lacrosse Item 1085,Lacrosse,Team Sports,1099.99,false
+97,Team Sports Tennis & Racquet Item 97,Tennis & Racquet,Team Sports,999.99,true
+234,Team Sports Hockey Item 234,Hockey,Team Sports,999.99,true
+525,Team Sports More Sports Item 525,More Sports,Team Sports,999.99,true
+731,Fitness Cardio Equipment Item 731,Cardio Equipment,Fitness,999.99,true
+732,Fitness Strength Training Item 732,Strength Training,Fitness,999.99,true
+722,Fitness Fitness Accessories Item 722,Fitness Accessories,Fitness,899.99,true
+713,Fitness Boxing & MMA Item 713,Boxing & MMA,Fitness,899.00,true
+266,Fitness Electronics Item 266,Electronics,Fitness,799.99,true
+1106,Fitness Yoga & Pilates Item 1106,Yoga & Pilates,Fitness,799.99,true
+712,Fitness Training by Sport Item 712,Training by Sport,Fitness,799.00,true
+735,Fitness As Seen on TV! Item 735,As Seen on TV!,Fitness,699.99,true
+1091,Footwear Cleats Item 1091,Cleats,Footwear,699.99,true
+263,Footwear Men's Footwear Item 263,Men's Footwear,Footwear,599.99,true
+726,Footwear Women's Footwear Item 726,Women's Footwear,Footwear,599.99,true
+727,Footwear Kids' Footwear Item 727,Kids' Footwear, Footwear ,599.99,true
+734,Footwear Featured Shops Item 734,Featured Shops,Footwear,599.99,true
+736,Footwear Accessories Item 736,Accessories,Footwear,599.99,true
+897,Apparel Men's Apparel Item 897,Men's Apparel,Apparel,599.99,true
+1046,Apparel Women's Apparel Item 1046,Women's Apparel,Apparel,599.99,true
+1053,Apparel Boys' Apparel Item 1053,Boys' Apparel,Apparel,549.99,true
+1057,Apparel Girls' Apparel Item 1057,Girls' Apparel,Apparel,549.99,true
+1104,Apparel Top Brands Item 1104,Top Brands,Apparel,549.99,true
+1111,Apparel Shop By Sport Item 1111,Shop By Sport,Apparel,549.99,true
+111,Golf Men's Golf Clubs Item 111,Men's Golf Clubs,Golf,499.99,true
+222,Golf Women's Golf Clubs Item 222,Women's Golf Clubs,Golf,499.99,true
+246,Golf Golf Apparel Item 246,Golf Apparel,Golf,499.99,true
+262,Golf Golf Shoes Item 262,Golf Shoes,Golf,499.99,true
+725,Golf Golf Bags & Carts Item 725,Golf Bags & Carts,Golf,499.99,true
+741,Golf Golf Gloves Item 741,Golf Gloves,Golf,499.99,true
+745,Golf Golf Balls Item 745,Golf Balls,Golf,499.99,true
+1048,Golf Kids' Golf Clubs Item 1048,Kids' Golf Clubs,Golf,499.99,true
+1058,Golf Team Shop Item 1058,Team Shop,Golf,499.99,true
+1067,Golf Trade-In Item 1067,Trade-In,Golf,499.99,true
+1069,Outdoors Bike & Skate Shop Item 1069,Bike & Skate Shop,Outdoors,499.99,true
+1072,Outdoors Camping & Hiking Item 1072,Camping & Hiking,Outdoors,499.99,true
+1083,Outdoors Hunting & Shooting Item 1083,Hunting & Shooting,Outdoors,499.99,true
+1098,Outdoors Fishing Item 1098,Fishing, Outdoors ,499.99,true
+1112,Outdoors Indoor/Outdoor Games Item 1112,Indoor/Outdoor Games,Outdoors,499.99,false
+337,Outdoors Boating Item 337,Boating,Outdoors,449.99,true
+344,Outdoors Water Sports Item 344,Water Sports,Outdoors,449.99,true
+753,Fan Shop MLB Item 753,MLB,Fan Shop,449.99,true
+990,Fan Shop NFL Item 990,NFL,Fan Shop,449.99,true
+154,Fan Shop NHL Item 154,NHL,Fan Shop,399.99,true
+199,Fan Shop NBA Item 199,NBA,Fan Shop,399.99,true
+218,Fan Shop NCAA Item 218,NCAA,Fan Shop,399.99,true
+240,Fan Shop MLS Item 240,MLS,Fan Shop,399.99,true
+260,Fan Shop International Soccer Item 260,International Soccer,Fan Shop,399.99,true
+270,Fan Shop World Cup Shop Item 270,World Cup Shop,Fan Shop,399.99,true
+340,Fan Shop MLB Players Item 340,MLB Players,Fan Shop,399.99,true
+349,Fan Shop NFL Players Item 349,NFL Players,Fan Shop,399.99,true
+408,Team Sports Football Item 408, Football ,Team Sports,399.99,true
+638,Team Sports Soccer Item 638,Soccer,Team Sports,399.99,true
+880,Team Sports Baseball & Softball Item 880,Baseball & Softball,Team Sports,399.99,true
+894,Team Sports Basketball Item 894,Basketball,Team Sports,399.99,true
+896,Team Sports Lacrosse Item 896,Lacrosse,Team Sports,399.99,true
+981,Team Sports Tennis & Racquet Item 981,Tennis & Racquet,Team Sports,399.99,true
+992,Team Sports Hockey Item 992,Hockey,Team Sports,399.99,true
+996,Team Sports More Sports Item 996,More Sports,Team Sports,399.99,true
+998,Fitness Cardio Equipment Item 998,Cardio Equipment,Fitness,399.99,true
+1015,Fitness Strength Training Item 1015,Strength Training,Fitness,399.99,true
+1024,Fitness Fitness Accessories Item 1024,Fitness Accessories,Fitness,399.99,true
+1032,Fitness Boxing & MMA Item 1032,Boxing & MMA,Fitness,399.99,true
+1052,Fitness Electronics Item 1052,Electronics,Fitness,399.99,true
+1055,Fitness Yoga & Pilates Item 1055,Yoga & Pilates,Fitness,399.99,true
+1065,Fitness Training by Sport Item 1065,Training by Sport,Fitness,399.99,true
+1089,Fitness As Seen on TV! Item 1089,As Seen on TV!,Fitness,399.99,true
+1095,Footwear Cleats Item 1095,Cleats,Footwear,399.99,true
+1107,Footwear Men's Footwear Item 1107,Men's Footwear,Footwear,399.99,true
+1118,Footwear Women's Footwear Item 1118,Women's Footwear,Footwear,399.99,true
+1121,Footwear Kids' Footwear Item 1121,Kids' Footwear,Footwear,399.99,true
+1141,Footwear Featured Shops Item 1141,Featured Shops,Footwear,399.99,true
+1041,Footwear Accessories Item 1041,Accessories,Footwear,399.98,true
+1062,Apparel Men's Apparel Item 1062,Men's Apparel,Apparel,369.99,true
+1116,Apparel Women's Apparel Item 1116,Women's Apparel,Apparel,369.99,true
+259,Apparel Boys' Apparel Item 259,Boys' Apparel,Apparel,349.99,true
+383,Apparel Girls' Apparel Item 383,Girls' Apparel,Apparel,349.99,true
+892,Apparel Top Brands Item 892,Top Brands,Apparel,349.99,true
+1042,Apparel Shop By Sport Item 1042,Shop By Sport,Apparel,349.99,true
+1050,Golf Men's Golf Clubs Item 1050,Men's Golf Clubs, Golf ,349.99,true
+1070,Golf Women's Golf Clubs Item 1070,Women's Golf Clubs,Golf,349.99,true
+1096,Golf Golf Apparel Item 1096,Golf Apparel,Golf,349.99,true
+1102,Golf Golf Shoes Item 1102,Golf Shoes,Golf,349.99,true
+1122,Golf Golf Bags & Carts Item 1122,Golf Bags & Carts,Golf,349.99,true
+1130,Golf Golf Gloves Item 1130,Golf Gloves,Golf,349.99,true
+108,Golf Golf Balls Item 108,Golf Balls,Golf,349.98,true
+239,Golf Kids' Golf Clubs Item 239,Kids' Golf Clubs,Golf,349.98,true
+980,Golf Team Shop Item 980,Team Shop,Golf,349.98,true
+709,Golf Trade-In Item 709,Trade-In,Golf,349.00,true
+164,Outdoors Bike & Skate Shop Item 164,Bike & Skate Shop,Outdoors,329.99,true
+1037,Outdoors Camping & Hiking Item 1037,Camping & Hiking,Outdoors,329.99,true
+1077,Outdoors Hunting & Shooting Item 1077,Hunting & Shooting,Outdoors,329.99,true
+105,Outdoors Fishing Item 105,Fishing,Outdoors,309.99,true
+237,Outdoors Indoor/Outdoor Games Item 237,Indoor/Outdoor Games,Outdoors,309.99,true
+979,Outdoors Boating Item 979,Boating,Outdoors,309.99,true
+53,Outdoors Water Sports Item 53,Water Sports,Outdoors,299.99,false
+95,Fan Shop MLB Item 95,MLB,Fan Shop,299.99,true
+98,Fan Shop NFL Item 98,NFL, Fan Shop ,299.99,true
+133,Fan Shop NHL Item 133,NHL,Fan Shop,299.99,true
+143,Fan Shop NBA Item 143,NBA,Fan Shop,299.99,true
+174,Fan Shop NCAA Item 174,NCAA,Fan Shop,299.99,true
+190,Fan Shop MLS Item 190,MLS,Fan Shop,299.99,true
+233,Fan Shop International Soccer Item 233,International Soccer, Fan Shop ,299.99,true
+235,Fan Shop World Cup Shop Item 235,World Cup Shop,Fan Shop,299.99,true
+257,Fan Shop MLB Players Item 257,MLB Players,Fan Shop,299.99,false
+261,Fan Shop NFL Players Item 261,NFL Players,Fan Shop,299.99,true
+277,Team Sports Football Item 277,Football,Team Sports,299.99,true
+341,Team Sports Soccer Item 341,Soccer,Team Sports,299.99,true
+380,Team Sports Baseball & Softball Item 380,Baseball & Softball,Team Sports,299.99,true
+401,Team Sports Basketball Item 401,Basketball,Team Sports,299.99,true
+403,Team Sports Lacrosse Item 403, Lacrosse ,Team Sports,299.99,false
+643,Team Sports Tennis & Racquet Item 643,Tennis & Racquet,Team Sports,299.99,true
+733,Team Sports Hockey Item 733,Hockey,Team Sports,299.99,true
+803,Team Sports More Sports Item 803,More Sports,Team Sports,299.99,true
+805,Fitness Cardio Equipment Item 805,Cardio Equipment,Fitness,299.99,true
+879,Fitness Strength Training Item 879,Strength Training,Fitness,299.99,true
+882,Fitness Fitness Accessories Item 882,Fitness Accessories,Fitness,299.99,true
+977,Fitness Boxing & MMA Item 977,Boxing & MMA,Fitness,299.99,true
+978,Fitness Electronics Item 978,Electronics,Fitness,299.99,true
+991,Fitness Yoga & Pilates Item 991,Yoga & Pilates,Fitness,299.99,true
+995,Fitness Training by Sport Item 995,Training by Sport,Fitness,299.99,true
+1028,Fitness As Seen on TV! Item 1028,As Seen on TV!,Fitness,299.99,true
+1033,Footwear Cleats Item 1033,Cleats,Footwear,299.99,true
+1038,Footwear Men's Footwear Item 1038,Men's Footwear,Footwear,299.99,true
+1049,Footwear Women's Footwear Item 1049,Women's Footwear,Footwear,299.99,true
+1082,Footwear Kids' Footwear Item 1082,Kids' Footwear,Footwear,299.99,true
+1100,Footwear Featured Shops Item 1100,Featured Shops,Footwear,299.99,true
+1125,Footwear Accessories Item 1125,Accessories,Footwear,299.99,true
+1251,Apparel Men's Apparel Item 1251,Men's Apparel,Apparel,299.99,true
+1253,Apparel Women's Apparel Item 1253,Women's Apparel,Apparel,299.99,true
+86,Apparel Boys' Apparel Item 86,Boys' Apparel,Apparel,299.98,true
+206,Apparel Girls' Apparel Item 206,Girls' Apparel,Apparel,299.98,true
+230,Apparel Top Brands Item 230,Top Brands,Apparel,299.98,true
+243,Apparel Shop By Sport Item 243,Shop By Sport,Apparel,299.98,true
+251,Golf Men's Golf Clubs Item 251,Men's Golf Clubs,Golf,299.98,true
+975,Golf Women's Golf Clubs Item 975,Women's Golf Clubs,Golf,299.98,true
+984,Golf Golf Apparel Item 984,Golf Apparel, Golf ,299.98,true
+988,Golf Golf Shoes Item 988,Golf Shoes,Golf,299.98,true
+993,Golf Golf Bags & Carts Item 993,Golf Bags & Carts,Golf,299.98,true
+994,Golf Golf Gloves Item 994,Golf Gloves,Golf,299.98,true
+893,Golf Golf Balls Item 893,Golf Balls,Golf,279.99,true
+242,Golf Kids' Golf Clubs Item 242,Kids' Golf Clubs,Golf,269.99,true
+874,Golf Team Shop Item 874,Team Shop,Golf,269.99,true
+875,Golf Trade-In Item 875,Trade-In,Golf,269.99,true
+983,Outdoors Bike & Skate Shop Item 983,Bike & Skate Shop,Outdoors,269.99,true
+1113,Outdoors Camping & Hiking Item 1113,Camping & Hiking,Outdoors,269.99,true
+181,Outdoors Hunting & Shooting Item 181,Hunting & Shooting,Outdoors,249.99,true
+258,Outdoors Fishing Item 258,Fishing,Outdoors,249.99,true
+328,Outdoors Indoor/Outdoor Games Item 328,Indoor/Outdoor Games,Outdoors,249.99,true
+382,Outdoors Boating Item 382,Boating,Outdoors,249.99,true
+487,Outdoors Water Sports Item 487,Water Sports,Outdoors,249.99,true
+644,Fan Shop MLB Item 644,MLB,Fan Shop,249.99,true
+645,Fan Shop NFL Item 645,NFL,Fan Shop,249.99,true
+646,Fan Shop NHL Item 646,NHL,Fan Shop,249.99,true
+810,Fan Shop NBA Item 810,NBA,Fan Shop,249.99,true
+878,Fan Shop NCAA Item 878,NCAA,Fan Shop,249.99,true
+881,Fan Shop MLS Item 881,MLS,Fan Shop,249.99,true
+1020,Fan Shop International Soccer Item 1020,International Soccer,Fan Shop,249.99,true
+1068,Fan Shop World Cup Shop Item 1068,World Cup Shop,Fan Shop,249.99,true
+1088,Fan Shop MLB Players Item 1088,MLB Players,Fan Shop,249.99,true
+89,Fan Shop NFL Players Item 89,NFL Players,Fan Shop,249.97,true
+213,Team Sports Football Item 213,Football,Team Sports,249.97,true
+710,Team Sports Soccer Item 710,Soccer,Team Sports,249.00,true
+1356,Team Sports Baseball & Softball Item 1356,Baseball & Softball,Team Sports,241.00,false
+553,Team Sports Basketball Item 553,Basketball,Team Sports,229.99,false
+582,Team Sports Lacrosse Item 582,Lacrosse,Team Sports,229.99,true
+636,Team Sports Tennis & Racquet Item 636,Tennis & Racquet,Team Sports,229.99,true
+1101,Team Sports Hockey Item 1101,Hockey,Team Sports,229.99,true
+1108,Team Sports More Sports Item 1108,More Sports,Team Sports,229.99,true
+1128,Fitness Cardio Equipment Item 1128,Cardio Equipment,Fitness,229.99,true
+802,Fitness Strength Training Item 802,Strength Training,Fitness,219.99,true
+822,Fitness Fitness Accessories Item 822,Fitness Accessories,Fitness,219.99,true
+1173,Fitness Boxing & MMA Item 1173,Boxing & MMA,Fitness,219.99,false
+1175,Fitness Electronics Item 1175,Electronics,Fitness,219.99,true
+1176,Fitness Yoga & Pilates Item 1176,Yoga & Pilates,Fitness,219.99,true
+1177,Fitness Training by Sport Item 1177,Training by Sport,Fitness,219.99,true
+1186,Fitness As Seen on TV! Item 1186,As Seen on TV!,Fitness,219.99,true
+1187,Footwear Cleats Item 1187,Cleats,Footwear,219.99,false
+711,Footwear Men's Footwear Item 711,Men's Footwear,Footwear,219.00,true
+48,Footwear Women's Footwear Item 48,Women's Footwear,Footwear,209.99,true
+100,Footwear Kids' Footwear Item 100,Kids' Footwear,Footwear,209.99,true
+116,Footwear Featured Shops Item 116,Featured Shops,Footwear,209.99,true
+254,Footwear Accessories Item 254,Accessories,Footwear,209.99,true
+374,Apparel Men's Apparel Item 374,Men's Apparel,Apparel,209.99,true
+707,Apparel Women's Apparel Item 707,Women's Apparel,Apparel,209.99,true
+708,Apparel Boys' Apparel Item 708,Boys' Apparel,Apparel,209.99,true
+825,Apparel Girls' Apparel Item 825,Girls' Apparel,Apparel,209.99,true
+42,Apparel Top Brands Item 42,Top Brands,Apparel,199.99,true
+51,Apparel Shop By Sport Item 51,Shop By Sport,Apparel,199.99,true
+77,Golf Men's Golf Clubs Item 77,Men's Golf Clubs,Golf,199.99,true
+102,Golf Women's Golf Clubs Item 102,Women's Golf Clubs,Golf,199.99,true
+118,Golf Golf Apparel Item 118,Golf Apparel,Golf,199.99,true
+127,Golf Golf Shoes Item 127,Golf Shoes,Golf,199.99,true
+137,Golf Golf Bags & Carts Item 137,Golf Bags & Carts,Golf,199.99,true
+163,Golf Golf Gloves Item 163,Golf Gloves,Golf,199.99,true
+185,Golf Golf Balls Item 185,Golf Balls,Golf,199.99,true
+248,Golf Kids' Golf Clubs Item 248,Kids' Golf Clubs,Golf,199.99,true
+250,Golf Team Shop Item 250,Team Shop,Golf,199.99,true
+265,Golf Trade-In Item 265,Trade-In,Golf,199.99,true
+268,Outdoors Bike & Skate Shop Item 268,Bike & Skate Shop,Outdoors,199.99,true
+305,Outdoors Camping & Hiking Item 305,Camping & Hiking,Outdoors,199.99,true
+335,Outdoors Hunting & Shooting Item 335,Hunting & Shooting,Outdoors,199.99,true
+400,Outdoors Fishing Item 400,Fishing,Outdoors,199.99,true
+662,Outdoors Indoor/Outdoor Games Item 662,Indoor/Outdoor Games,Outdoors,199.99,true
+721,Outdoors Boating Item 721,Boating,Outdoors,199.99,true
+750,Outdoors Water Sports Item 750,Water Sports,Outdoors,199.99,true
+804,Fan Shop MLB Item 804,MLB,Fan Shop,199.99,true
+813,Fan Shop NFL Item 813,NFL,Fan Shop,199.99,true
+818,Fan Shop NHL Item 818,NHL,Fan Shop,199.99,true
+820,Fan Shop NBA Item 820,NBA,Fan Shop,199.99,true
+821,Fan Shop NCAA Item 821,NCAA,Fan Shop,199.99,true
+895,Fan Shop MLS Item 895,MLS,Fan Shop,199.99,true
+898,Fan Shop International Soccer Item 898,International Soccer,Fan Shop,199.99,true
+987,Fan Shop World Cup Shop Item 987,World Cup Shop,Fan Shop,199.99,true
+1003,Fan Shop MLB Players Item 1003,MLB Players,Fan Shop,199.99,true
+1099,Fan Shop NFL Players Item 1099,NFL Players,Fan Shop,199.99,true
+1110,Team Sports Football Item 1110,Football,Team Sports,199.99,true
+1132,Team Sports Soccer Item 1132,Soccer,Team Sports,199.99,true
+1219,Team Sports Baseball & Softball Item 1219,Baseball & Softball,Team Sports,199.99,true
+1229,Team Sports Basketball Item 1229,Basketball,Team Sports,199.99,true
+1230,Team Sports Lacrosse Item 1230,Lacrosse,Team Sports,199.99,true
+1236,Team Sports Tennis & Racquet Item 1236,Tennis & Racquet,Team Sports,199.99,true
+1247,Team Sports Hockey Item 1247,Hockey,Team Sports,199.99,true
+247,Team Sports More Sports Item 247,More Sports,Team Sports,199.98,true
+986,Fitness Cardio Equipment Item 986,Cardio Equipment,Fitness,199.98,false
+347,Fitness Strength Training Item 347,Strength Training,Fitness,199.95,true
+342,Fitness Fitness Accessories Item 342,Fitness Accessories,Fitness,199.00,true
+1336,Fitness Boxing & MMA Item 1336,Boxing & MMA,Fitness,194.00,true
+69,Fitness Electronics Item 69,Electronics,Fitness,189.99,true
+221,Fitness Yoga & Pilates Item 221,Yoga & Pilates,Fitness,189.99,true
+419,Fitness Training by Sport Item 419,Training by Sport,Fitness,189.99,true
+444,Fitness As Seen on TV! Item 444,As Seen on TV!,Fitness,189.99,true
+545,Footwear Cleats Item 545,Cleats,Footwear,189.99,true
+571,Footwear Men's Footwear Item 571,Men's Footwear,Footwear,189.99,true
+1022,Footwear Women's Footwear Item 1022,Women's Footwear,Footwear,189.99,true
+1316,Footwear Kids' Footwear Item 1316,Kids' Footwear,Footwear,189.99,true
+253,Footwear Featured Shops Item 253,Featured Shops,Footwear,189.00,true
+989,Footwear Accessories Item 989,Accessories,Footwear,189.00,true
+131,Apparel Men's Apparel Item 131,Men's Apparel,Apparel,179.99,true
+256,Apparel Women's Apparel Item 256,Women's Apparel,Apparel,179.99,true
+299,Apparel Boys' Apparel Item 299,Boys' Apparel,Apparel,179.99,true
+378,Apparel Girls' Apparel Item 378,Girls' Apparel,Apparel,179.99,true
+706,Apparel Top Brands Item 706,Top Brands,Apparel,179.99,true
+751,Apparel Shop By Sport Item 751,Shop By Sport,Apparel,179.99,true
+823,Golf Men's Golf Clubs Item 823,Men's Golf Clubs,Golf,179.99,true
+899,Golf Women's Golf Clubs Item 899,Women's Golf Clubs,Golf,179.99,true
+970,Golf Golf Apparel Item 970,Golf Apparel,Golf,179.99,true
+1035,Golf Golf Shoes Item 1035,Golf Shoes,Golf,179.99,true
+1185,Golf Golf Bags & Carts Item 1185,Golf Bags & Carts,Golf,179.99,true
+1224,Golf Golf Gloves Item 1224,Golf Gloves,Golf,179.99,true
+1261,Golf Golf Balls Item 1261,Golf Balls,Golf,179.99,true
+224,Golf Kids' Golf Clubs Item 224, Kids' Golf Clubs ,Golf,179.98,true
+518,Golf Team Shop Item 518,Team Shop,Golf,179.98,true
+573,Golf Trade-In Item 573,Trade-In,Golf,179.98,true
+730,Outdoors Bike & Skate Shop Item 730,Bike & Skate Shop,Outdoors,179.98,true
+99,Outdoors Camping & Hiking Item 99,Camping & Hiking,Outdoors,179.97,true
+106,Outdoors Hunting & Shooting Item 106,Hunting & Shooting, Outdoors ,179.97,true
+1334,Outdoors Fishing Item 1334,Fishing,Outdoors,174.99,true
+1191,Outdoors Indoor/Outdoor Games Item 1191,Indoor/Outdoor Games,Outdoors,170.00,true
+1193,Outdoors Boating Item 1193,Boating,Outdoors,170.00,true
+1194,Outdoors Water Sports Item 1194,Water Sports,Outdoors,170.00,true
+1195,Fan Shop MLB Item 1195,MLB,Fan Shop,170.00,true
+129,Fan Shop NFL Item 129,NFL,Fan Shop,169.99,true
+252,Fan Shop NHL Item 252,NHL,Fan Shop,169.99,true
+330,Fan Shop NBA Item 330,NBA,Fan Shop,169.99,true
+338,Fan Shop NCAA Item 338,NCAA,Fan Shop,169.99,true
+489,Fan Shop MLS Item 489,MLS,Fan Shop,169.99,true
+649,Fan Shop International Soccer Item 649,International Soccer,Fan Shop,169.99,true
+666,Fan Shop World Cup Shop Item 666,World Cup Shop,Fan Shop,169.99,true
+776,Fan Shop MLB Players Item 776,MLB Players,Fan Shop,169.99,true
+777,Fan Shop NFL Players Item 777,NFL Players,Fan Shop,169.99,true
+780,Team Sports Football Item 780,Football,Team Sports,169.99,true
+781,Team Sports Soccer Item 781,Soccer,Team Sports,169.99,true
+972,Team Sports Baseball & Softball Item 972, Baseball & Softball ,Team Sports,169.99,true
+974,Team Sports Basketball Item 974,Basketball,Team Sports,169.99,true
+1093,Team Sports Lacrosse Item 1093,Lacrosse,Team Sports,169.99,true
+1220,Team Sports Tennis & Racquet Item 1220,Tennis & Racquet,Team Sports,169.99,true
+333,Team Sports Hockey Item 333,Hockey,Team Sports,169.00,true
+653,Team Sports More Sports Item 653,More Sports,Team Sports,169.00,true
+72,Fitness Cardio Equipment Item 72,Cardio Equipment,Fitness,159.99,true
+85,Fitness Strength Training Item 85,Strength Training,Fitness,159.99,true
+96,Fitness Fitness Accessories Item 96,Fitness Accessories,Fitness,159.99,true
+241,Fitness Boxing & MMA Item 241,Boxing & MMA,Fitness,159.99,true
+244,Fitness Electronics Item 244,Electronics,Fitness,159.99,true
+273,Fitness Yoga & Pilates Item 273,Yoga & Pilates,Fitness,159.99,false
+550,Fitness Training by Sport Item 550,Training by Sport,Fitness,159.99,true
+578,Fitness As Seen on TV! Item 578,As Seen on TV!,Fitness,159.99,true
+817,Footwear Cleats Item 817,Cleats,Footwear,159.99,true
+982,Footwear Men's Footwear Item 982,Men's Footwear,Footwear,159.99,true
+985,Footwear Women's Footwear Item 985,Women's Footwear,Footwear,159.99,true
+1232,Footwear Kids' Footwear Item 1232,Kids' Footwear,Footwear,159.99,false
+1293,Footwear Featured Shops Item 1293,Featured Shops,Footwear,159.99,true
+1296,Footwear Accessories Item 1296,Accessories,Footwear,159.99,true
+1318,Apparel Men's Apparel Item 1318, Men's Apparel ,Apparel,159.99,true
+1326,Apparel Women's Apparel Item 1326,Women's Apparel,Apparel,159.99,true
+83,Apparel Boys' Apparel Item 83,Boys' Apparel,Apparel,149.99,true
+109,Apparel Girls' Apparel Item 109,Girls' Apparel,Apparel,149.99,true
+123,Apparel Top Brands Item 123,Top Brands,Apparel,149.99,true
+139,Apparel Shop By Sport Item 139,Shop By Sport,Apparel,149.99,true
+166,Golf Men's Golf Clubs Item 166,Men's Golf Clubs,Golf,149.99,true
+187,Golf Women's Golf Clubs Item 187,Women's Golf Clubs, Golf ,149.99,true
+336,Golf Golf Apparel Item 336,Golf Apparel, Golf ,149.99,true
+377,Golf Golf Shoes Item 377,Golf Shoes,Golf,149.99,true
+379,Golf Golf Bags & Carts Item 379,Golf Bags & Carts,Golf,149.99,true
+388,Golf Golf Gloves Item 388,Golf Gloves,Golf,149.99,true
+404,Golf Golf Balls Item 404,Golf Balls,Golf,149.99,true
+462,Golf Kids' Golf Clubs Item 462,Kids' Golf Clubs,Golf,149.99,true
+660,Golf Team Shop Item 660,Team Shop,Golf,149.99,true
+663,Golf Trade-In Item 663,Trade-In,Golf,149.99,true
+717,Outdoors Bike & Skate Shop Item 717,Bike & Skate Shop,Outdoors,149.99,true
+719,Outdoors Camping & Hiking Item 719,Camping & Hiking,Outdoors,149.99,true
+782,Outdoors Hunting & Shooting Item 782,Hunting & Shooting,Outdoors,149.99,true
+783,Outdoors Fishing Item 783,Fishing,Outdoors,149.99,true
+784,Outdoors Indoor/Outdoor Games Item 784,Indoor/Outdoor Games,Outdoors,149.99,true
+791,Outdoors Boating Item 791,Boating,Outdoors,149.99,true
+792,Outdoors Water Sports Item 792,Water Sports,Outdoors,149.99,true
+793,Fan Shop MLB Item 793,MLB,Fan Shop,149.99,true
+819,Fan Shop NFL Item 819,NFL,Fan Shop,149.99,true
+824,Fan Shop NHL Item 824,NHL,Fan Shop,149.99,false
+876,Fan Shop NBA Item 876,NBA,Fan Shop,149.99,true
+877,Fan Shop NCAA Item 877,NCAA,Fan Shop,149.99,true
+1005,Fan Shop MLS Item 1005,MLS,Fan Shop,149.99,true
+1019,Fan Shop International Soccer Item 1019,International Soccer,Fan Shop,149.99,true
+1138,Fan Shop World Cup Shop Item 1138,World Cup Shop,Fan Shop,149.99,true
+1140,Fan Shop MLB Players Item 1140,MLB Players,Fan Shop,149.99,true
+1222,Fan Shop NFL Players Item 1222, NFL Players ,Fan Shop,149.99,true
+1245,Team Sports Football Item 1245,Football,Team Sports,149.99,true
+339,Team Sports Soccer Item 339,Soccer,Team Sports,149.00,true
+49,Team Sports Baseball & Softball Item 49,Baseball & Softball,Team Sports,139.99,true
+60,Team Sports Basketball Item 60,Basketball,Team Sports,139.99,true
+122,Team Sports Lacrosse Item 122,Lacrosse,Team Sports,139.99,true
+292,Team Sports Tennis & Racquet Item 292,Tennis & Racquet,Team Sports,139.99,true
+427,Team Sports Hockey Item 427,Hockey,Team Sports,139.99,true
+436,Team Sports More Sports Item 436,More Sports,Team Sports,139.99,true
+439,Fitness Cardio Equipment Item 439,Cardio Equipment,Fitness,139.99,true
+454,Fitness Strength Training Item 454,Strength Training,Fitness,139.99,true
+461,Fitness Fitness Accessories Item 461,Fitness Accessories,Fitness,139.99,true
+465,Fitness Boxing & MMA Item 465,Boxing & MMA,Fitness,139.99,true
+474,Fitness Electronics Item 474,Electronics,Fitness,139.99,false
+495,Fitness Yoga & Pilates Item 495,Yoga & Pilates,Fitness,139.99,true
+667,Fitness Training by Sport Item 667,Training by Sport,Fitness,139.99,true
+668,Fitness As Seen on TV! Item 668,As Seen on TV!,Fitness,139.99,true
+669,Footwear Cleats Item 669,Cleats,Footwear,139.99,true
+670,Footwear Men's Footwear Item 670,Men's Footwear,Footwear,139.99,true
+671,Footwear Women's Footwear Item 671,Women's Footwear,Footwear,139.99,true
+700,Footwear Kids' Footwear Item 700,Kids' Footwear, Footwear ,139.99,true
+701,Footwear Featured Shops Item 701,Featured Shops,Footwear,139.99,true
+702,Footwear Accessories Item 702,Accessories,Footwear,139.99,true
+755,Apparel Men's Apparel Item 755,Men's Apparel,Apparel,139.99,true
+796,Apparel Women's Apparel Item 796,Women's Apparel,Apparel,139.99,true
+797,Apparel Boys' Apparel Item 797,Boys' Apparel,Apparel,139.99,true
+798,Apparel Girls' Apparel Item 798,Girls' Apparel,Apparel,139.99,true
+799,Apparel Top Brands Item 799,Top Brands,Apparel,139.99,true
+917,Apparel Shop By Sport Item 917,Shop By Sport,Apparel,139.99,true
+1137,Golf Men's Golf Clubs Item 1137,Men's Golf Clubs,Golf,139.99,true
+1217,Golf Women's Golf Clubs Item 1217,Women's Golf Clubs,Golf,139.99,true
+1225,Golf Golf Apparel Item 1225,Golf Apparel,Golf,139.99,true
+1237,Golf Golf Shoes Item 1237,Golf Shoes,Golf,139.99,true
+1006,Golf Golf Bags & Carts Item 1006,Golf Bags & Carts,Golf,139.98,true
+43,Golf Golf Gloves Item 43,Golf Gloves,Golf,134.99,true
+113,Golf Golf Balls Item 113,Golf Balls,Golf,134.99,true
+145,Golf Kids' Golf Clubs Item 145,Kids' Golf Clubs,Golf,134.99,true
+176,Golf Team Shop Item 176,Team Shop,Golf,134.99,true
+192,Golf Trade-In Item 192,Trade-In,Golf,134.99,true
+422,Outdoors Bike & Skate Shop Item 422,Bike & Skate Shop,Outdoors,134.99,true
+449,Outdoors Camping & Hiking Item 449,Camping & Hiking, Outdoors ,134.99,true
+524,Outdoors Hunting & Shooting Item 524,Hunting & Shooting,Outdoors,134.99,true
+684,Outdoors Fishing Item 684,Fishing,Outdoors,134.99,true
+685,Outdoors Indoor/Outdoor Games Item 685,Indoor/Outdoor Games,Outdoors,134.99,true
+1009,Outdoors Boating Item 1009,Boating,Outdoors,134.99,true
+1331,Outdoors Water Sports Item 1331,Water Sports,Outdoors,134.99,true
+1153,Fan Shop MLB Item 1153,MLB,Fan Shop,130.00,false
+1154,Fan Shop NFL Item 1154,NFL,Fan Shop,130.00,true
+1155,Fan Shop NHL Item 1155,NHL,Fan Shop,130.00,true
+1156,Fan Shop NBA Item 1156,NBA,Fan Shop,130.00,true
+1157,Fan Shop NCAA Item 1157,NCAA,Fan Shop,130.00,true
+1158,Fan Shop MLS Item 1158,MLS,Fan Shop,130.00,true
+1159,Fan Shop International Soccer Item 1159,International Soccer,Fan Shop,130.00,true
+1160,Fan Shop World Cup Shop Item 1160,World Cup Shop,Fan Shop,130.00,true
+1161,Fan Shop MLB Players Item 1161,MLB Players,Fan Shop,130.00,true
+1162,Fan Shop NFL Players Item 1162,NFL Players,Fan Shop,130.00,true
+1197,Team Sports Football Item 1197,Football,Team Sports,130.00,true
+1339,Team Sports Soccer Item 1339,Soccer,Team Sports,130.00,true
+39,Team Sports Baseball & Softball Item 39,Baseball & Softball,Team Sports,129.99,true
+45,Team Sports Basketball Item 45,Basketball,Team Sports,129.99,true
+47,Team Sports Lacrosse Item 47,Lacrosse,Team Sports,129.99,true
+54,Team Sports Tennis & Racquet Item 54,Tennis & Racquet,Team Sports,129.99,true
+57,Team Sports Hockey Item 57,Hockey,Team Sports,129.99,true
+121,Team Sports More Sports Item 121,More Sports,Team Sports,129.99,true
+210,Fitness Cardio Equipment Item 210,Cardio Equipment,Fitness,129.99,true
+271,Fitness Strength Training Item 271,Strength Training,Fitness,129.99,true
+329,Fitness Fitness Accessories Item 329,Fitness Accessories,Fitness,129.99,false
+331,Fitness Boxing & MMA Item 331,Boxing & MMA,Fitness,129.99,true
+334,Fitness Electronics Item 334,Electronics,Fitness,129.99,true
+398,Fitness Yoga & Pilates Item 398,Yoga & Pilates,Fitness,129.99,true
+418,Fitness Training by Sport Item 418,Training by Sport,Fitness,129.99,true
+423,Fitness As Seen on TV! Item 423,As Seen on TV!,Fitness,129.99,true
+426,Footwear Cleats Item 426,Cleats,Footwear,129.99,true
+430,Footwear Men's Footwear Item 430,Men's Footwear,Footwear,129.99,true
+433,Footwear Women's Footwear Item 433,Women's Footwear,Footwear,129.99,true
+437,Footwear Kids' Footwear Item 437,Kids' Footwear,Footwear,129.99,true
+440,Footwear Featured Shops Item 440,Featured Shops,Footwear,129.99,true
+441,Footwear Accessories Item 441,Accessories,Footwear,129.99,true
+442,Apparel Men's Apparel Item 442,Men's Apparel,Apparel,129.99,true
+450,Apparel Women's Apparel Item 450,Women's Apparel,Apparel,129.99,true
+452,Apparel Boys' Apparel Item 452,Boys' Apparel,Apparel,129.99,true
+457,Apparel Girls' Apparel Item 457,Girls' Apparel,Apparel,129.99,true
+459,Apparel Top Brands Item 459,Top Brands,Apparel,129.99,true
+463,Apparel Shop By Sport Item 463,Shop By Sport,Apparel,129.99,true
+488,Golf Men's Golf Clubs Item 488,Men's Golf Clubs,Golf,129.99,true
+648,Golf Women's Golf Clubs Item 648,Women's Golf Clubs,Golf,129.99,true
+650,Golf Golf Apparel Item 650,Golf Apparel,Golf,129.99,true
+688,Golf Golf Shoes Item 688,Golf Shoes,Golf,129.99,true
+689,Golf Golf Bags & Carts Item 689,Golf Bags & Carts,Golf,129.99,true
+752,Golf Golf Gloves Item 752,Golf Gloves,Golf,129.99,true
+785,Golf Golf Balls Item 785,Golf Balls,Golf,129.99,true
+786,Golf Kids' Golf Clubs Item 786,Kids' Golf Clubs,Golf,129.99,true
+787,Golf Team Shop Item 787,Team Shop,Golf,129.99,true
+900,Golf Trade-In Item 900,Trade-In,Golf,129.99,true
+901,Outdoors Bike & Skate Shop Item 901,Bike & Skate Shop,Outdoors,129.99,true
+1012,Outdoors Camping & Hiking Item 1012, Camping & Hiking ,Outdoors,129.99,true
+1023,Outdoors Hunting & Shooting Item 1023, Hunting & Shooting ,Outdoors,129.99,true
+1026,Outdoors Fishing Item 1026,Fishing,Outdoors,129.99,true
+1029,Outdoors Indoor/Outdoor Games Item 1029,Indoor/Outdoor Games,Outdoors,129.99,true
+1030,Outdoors Boating Item 1030,Boating,Outdoors,129.99,true
+1034,Outdoors Water Sports Item 1034,Water Sports,Outdoors,129.99,true
+1090,Fan Shop MLB Item 1090,MLB,Fan Shop,129.99,true
+1216,Fan Shop NFL Item 1216,NFL,Fan Shop,129.99,true
+1223,Fan Shop NHL Item 1223,NHL,Fan Shop,129.99,true
+1234,Fan Shop NBA Item 1234,NBA, Fan Shop ,129.99,true
+1242,Fan Shop NCAA Item 1242,NCAA,Fan Shop,129.99,true
+346,Fan Shop MLS Item 346,MLS,Fan Shop,129.95,true
+997,Fan Shop International Soccer Item 997,International Soccer,Fan Shop,125.99,true
+56,Fan Shop World Cup Shop Item 56,World Cup Shop,Fan Shop,124.99,true
+375,Fan Shop MLB Players Item 375,MLB Players,Fan Shop,124.99,true
+391,Fan Shop NFL Players Item 391,NFL Players,Fan Shop,124.99,true
+431,Team Sports Football Item 431,Football,Team Sports,124.99,true
+458,Team Sports Soccer Item 458,Soccer,Team Sports,124.99,true
+1238,Team Sports Baseball & Softball Item 1238,Baseball & Softball,Team Sports,124.99,true
+267,Team Sports Basketball Item 267,Basketball,Team Sports,119.99,true
+297,Team Sports Lacrosse Item 297,Lacrosse,Team Sports,119.99,true
+386,Team Sports Tennis & Racquet Item 386,Tennis & Racquet,Team Sports,119.99,true
+405,Team Sports Hockey Item 405,Hockey,Team Sports,119.99,true
+417,Team Sports More Sports Item 417,More Sports,Team Sports,119.99,true
+476,Fitness Cardio Equipment Item 476,Cardio Equipment,Fitness,119.99,true
+647,Fitness Strength Training Item 647,Strength Training,Fitness,119.99,true
+696,Fitness Fitness Accessories Item 696,Fitness Accessories,Fitness,119.99,true
+697,Fitness Boxing & MMA Item 697,Boxing & MMA,Fitness,119.99,true
+718,Fitness Electronics Item 718,Electronics,Fitness,119.99,true
+720,Fitness Yoga & Pilates Item 720,Yoga & Pilates,Fitness,119.99,true
+742,Fitness Training by Sport Item 742,Training by Sport,Fitness,119.99,true
+973,Fitness As Seen on TV! Item 973,As Seen on TV!,Fitness,119.99,true
+1045,Footwear Cleats Item 1045,Cleats,Footwear,119.99,true
+1063,Footwear Men's Footwear Item 1063,Men's Footwear,Footwear,119.99,true
+1142,Footwear Women's Footwear Item 1142,Women's Footwear,Footwear,119.99,true
+1227,Footwear Kids' Footwear Item 1227,Kids' Footwear,Footwear,119.99,true
+1347,Footwear Featured Shops Item 1347,Featured Shops,Footwear,115.00,true
+264,Footwear Accessories Item 264,Accessories,Footwear,109.99,true
+276,Apparel Men's Apparel Item 276,Men's Apparel,Apparel,109.99,true
+483,Apparel Women's Apparel Item 483,Women's Apparel,Apparel,109.99,true
+484,Apparel Boys' Apparel Item 484,Boys' Apparel,Apparel,109.99,true
+686,Apparel Girls' Apparel Item 686,Girls' Apparel,Apparel,109.99,true
+687,Apparel Top Brands Item 687,Top Brands,Apparel,109.99,true
+691,Apparel Shop By Sport Item 691,Shop By Sport,Apparel,109.99,false
+692,Golf Men's Golf Clubs Item 692,Men's Golf Clubs,Golf,109.99,true
+693,Golf Women's Golf Clubs Item 693,Women's Golf Clubs,Golf,109.99,true
+703,Golf Golf Apparel Item 703,Golf Apparel,Golf,109.99,true
+704,Golf Golf Shoes Item 704,Golf Shoes,Golf,109.99,true
+705,Golf Golf Bags & Carts Item 705,Golf Bags & Carts,Golf,109.99,true
+902,Golf Golf Gloves Item 902,Golf Gloves,Golf,109.99,true
+903,Golf Golf Balls Item 903,Golf Balls,Golf,109.99,true
+904,Golf Kids' Golf Clubs Item 904,Kids' Golf Clubs,Golf,109.99,true
+918,Golf Team Shop Item 918,Team Shop,Golf,109.99,true
+919,Golf Trade-In Item 919,Trade-In,Golf,109.99,true
+920,Outdoors Bike & Skate Shop Item 920,Bike & Skate Shop,Outdoors,109.99,true
+921,Outdoors Camping & Hiking Item 921,Camping & Hiking,Outdoors,109.99,false
+1040,Outdoors Hunting & Shooting Item 1040,Hunting & Shooting,Outdoors,109.99,true
+1330,Outdoors Fishing Item 1330,Fishing, Outdoors ,109.99,true
+348,Outdoors Indoor/Outdoor Games Item 348,Indoor/Outdoor Games,Outdoors,109.95,true
+762,Outdoors Boating Item 762,Boating,Outdoors,108.00,true
+357,Outdoors Water Sports Item 357,Water Sports,Outdoors,100.00,false
+761,Fan Shop MLB Item 761, MLB ,Fan Shop,100.00,true
+1168,Fan Shop NFL Item 1168,NFL,Fan Shop,100.00,true
+1179,Fan Shop NHL Item 1179,NHL,Fan Shop,100.00,true
+1182,Fan Shop NBA Item 1182, NBA ,Fan Shop,100.00,true
+1183,Fan Shop NCAA Item 1183,NCAA, Fan Shop ,100.00,true
+1184,Fan Shop MLS Item 1184,MLS,Fan Shop,100.00,true
+1189,Fan Shop International Soccer Item 1189,International Soccer,Fan Shop,100.00,true
+1190,Fan Shop World Cup Shop Item 1190,World Cup Shop,Fan Shop,100.00,true
+1337,Fan Shop MLB Players Item 1337,MLB Players,Fan Shop,100.00,true
+1341,Fan Shop NFL Players Item 1341, NFL Players ,Fan Shop,100.00,true
+1351,Team Sports Football Item 1351,Football,Team Sports,100.00,true
+1352,Team Sports Soccer Item 1352,Soccer,Team Sports,100.00,true
+1353,Team Sports Baseball & Softball Item 1353,Baseball & Softball,Team Sports,100.00,true
+1357,Team Sports Basketball Item 1357,Basketball,Team Sports,100.00,true
+1358,Team Sports Lacrosse Item 1358,Lacrosse,Team Sports,100.00,true
+1360,Team Sports Tennis & Racquet Item 1360,Tennis & Racquet,Team Sports,100.00,true
+1367,Team Sports Hockey Item 1367,Hockey,Team Sports,100.00,true
+1368,Team Sports More Sports Item 1368,More Sports,Team Sports,100.00,true
+1369,Fitness Cardio Equipment Item 1369,Cardio Equipment,Fitness,100.00,true
+1370,Fitness Strength Training Item 1370,Strength Training,Fitness,100.00,true
+1371,Fitness Fitness Accessories Item 1371,Fitness Accessories,Fitness,100.00,true
+1372,Fitness Boxing & MMA Item 1372,Boxing & MMA,Fitness,100.00,true
+1373,Fitness Electronics Item 1373,Electronics,Fitness,100.00,true
+1374,Fitness Yoga & Pilates Item 1374,Yoga & Pilates,Fitness,100.00,true
+1375,Fitness Training by Sport Item 1375,Training by Sport,Fitness,100.00,true
+1376,Fitness As Seen on TV! Item 1376,As Seen on TV!,Fitness,100.00,true
+1380,Footwear Cleats Item 1380,Cleats,Footwear,100.00,true
+1381,Footwear Men's Footwear Item 1381,Men's Footwear,Footwear,100.00,true
+1382,Footwear Women's Footwear Item 1382,Women's Footwear,Footwear,100.00,true
+44,Footwear Kids' Footwear Item 44,Kids' Footwear,Footwear,99.99,true
+114,Footwear Featured Shops Item 114,Featured Shops,Footwear,99.99,true
+115,Footwear Accessories Item 115,Accessories,Footwear,99.99,true
+125,Apparel Men's Apparel Item 125,Men's Apparel,Apparel,99.99,true
+150,Apparel Women's Apparel Item 150,Women's Apparel,Apparel,99.99,true
+228,Apparel Boys' Apparel Item 228,Boys' Apparel,Apparel,99.99,true
+275,Apparel Girls' Apparel Item 275,Girls' Apparel,Apparel,99.99,true
+290,Apparel Top Brands Item 290,Top Brands,Apparel,99.99,true
+318,Apparel Shop By Sport Item 318,Shop By Sport,Apparel,99.99,true
+392,Golf Men's Golf Clubs Item 392,Men's Golf Clubs,Golf,99.99,true
+393,Golf Women's Golf Clubs Item 393,Women's Golf Clubs,Golf,99.99,true
+396,Golf Golf Apparel Item 396,Golf Apparel,Golf,99.99,true
+447,Golf Golf Shoes Item 447,Golf Shoes,Golf,99.99,true
+453,Golf Golf Bags & Carts Item 453,Golf Bags & Carts,Golf,99.99,true
+472,Golf Golf Gloves Item 472,Golf Gloves,Golf,99.99,true
+490,Golf Golf Balls Item 490,Golf Balls,Golf,99.99,true
+500,Golf Kids' Golf Clubs Item 500,Kids' Golf Clubs,Golf,99.99,true
+508,Golf Team Shop Item 508,Team Shop,Golf,99.99,true
+521,Golf Trade-In Item 521,Trade-In, Golf ,99.99,true
+526,Outdoors Bike & Skate Shop Item 526,Bike & Skate Shop, Outdoors ,99.99,true
+529,Outdoors Camping & Hiking Item 529,Camping & Hiking,Outdoors,99.99,true
+534,Outdoors Hunting & Shooting Item 534,Hunting & Shooting,Outdoors,99.99,true
+652,Outdoors Fishing Item 652,Fishing,Outdoors,99.99,false
+672,Outdoors Indoor/Outdoor Games Item 672,Indoor/Outdoor Games,Outdoors,99.99,true
+673,Outdoors Boating Item 673,Boating,Outdoors,99.99,true
+674,Outdoors Water Sports Item 674,Water Sports,Outdoors,99.99,true
+675,Fan Shop MLB Item 675,MLB,Fan Shop,99.99,true
+680,Fan Shop NFL Item 680,NFL,Fan Shop,99.99,true
+681,Fan Shop NHL Item 681,NHL,Fan Shop,99.99,true
+683,Fan Shop NBA Item 683, NBA ,Fan Shop,99.99,true
+690,Fan Shop NCAA Item 690,NCAA,Fan Shop,99.99,true
+694,Fan Shop MLS Item 694,MLS,Fan Shop,99.99,true
+695,Fan Shop International Soccer Item 695,International Soccer,Fan Shop,99.99,true
+698,Fan Shop World Cup Shop Item 698,World Cup Shop,Fan Shop,99.99,true
+699,Fan Shop MLB Players Item 699,MLB Players,Fan Shop,99.99,true
+714,Fan Shop NFL Players Item 714,NFL Players,Fan Shop,99.99,true
+715,Team Sports Football Item 715,Football,Team Sports,99.99,true
+716,Team Sports Soccer Item 716,Soccer,Team Sports,99.99,true
+746,Team Sports Baseball & Softball Item 746,Baseball & Softball,Team Sports,99.99,true
+747,Team Sports Basketball Item 747,Basketball,Team Sports,99.99,true
+756,Team Sports Lacrosse Item 756,Lacrosse,Team Sports,99.99,true
+770,Team Sports Tennis & Racquet Item 770,Tennis & Racquet,Team Sports,99.99,true
+788,Team Sports Hockey Item 788,Hockey,Team Sports,99.99,true
+789,Team Sports More Sports Item 789,More Sports,Team Sports,99.99,true
+790,Fitness Cardio Equipment Item 790,Cardio Equipment,Fitness,99.99,true
+794,Fitness Strength Training Item 794, Strength Training ,Fitness,99.99,true
+795,Fitness Fitness Accessories Item 795,Fitness Accessories,Fitness,99.99,true
+801,Fitness Boxing & MMA Item 801,Boxing & MMA,Fitness,99.99,true
+1031,Fitness Electronics Item 1031,Electronics,Fitness,99.99,true
+1036,Fitness Yoga & Pilates Item 1036,Yoga & Pilates,Fitness,99.99,true
+1123,Fitness Training by Sport Item 1123, Training by Sport ,Fitness,99.99,true
+1129,Fitness As Seen on TV! Item 1129,As Seen on TV!,Fitness,99.99,false
+1133,Footwear Cleats Item 1133,Cleats,Footwear,99.99,true
+1215,Footwear Men's Footwear Item 1215,Men's Footwear,Footwear,99.99,true
+1218,Footwear Women's Footwear Item 1218,Women's Footwear,Footwear,99.99,true
+1221,Footwear Kids' Footwear Item 1221,Kids' Footwear,Footwear,99.99,true
+1239,Footwear Featured Shops Item 1239,Featured Shops,Footwear,99.99,true
+1248,Footwear Accessories Item 1248,Accessories,Footwear,99.99,true
+1327,Apparel Men's Apparel Item 1327,Men's Apparel,Apparel,99.99,true
+128,Apparel Women's Apparel Item 128,Women's Apparel,Apparel,99.98,true
+142,Apparel Boys' Apparel Item 142,Boys' Apparel,Apparel,99.98,true
+170,Apparel Girls' Apparel Item 170,Girls' Apparel,Apparel,99.98,true
+189,Apparel Top Brands Item 189,Top Brands,Apparel,99.98,true
+1007,Apparel Shop By Sport Item 1007,Shop By Sport,Apparel,99.98,true
+93,Golf Men's Golf Clubs Item 93,Men's Golf Clubs,Golf,99.95,true
+160,Golf Women's Golf Clubs Item 160,Women's Golf Clubs,Golf,99.95,true
+225,Golf Golf Apparel Item 225,Golf Apparel,Golf,99.95,true
+232,Golf Golf Shoes Item 232,Golf Shoes,Golf,99.95,true
+282,Golf Golf Bags & Carts Item 282,Golf Bags & Carts,Golf,99.95,true
+327,Golf Golf Gloves Item 327,Golf Gloves,Golf,99.95,true
+332,Golf Golf Balls Item 332,Golf Balls,Golf,99.95,true
+445,Golf Kids' Golf Clubs Item 445,Kids' Golf Clubs,Golf,99.95,true
+468,Golf Team Shop Item 468,Team Shop,Golf,99.95,true
+519,Golf Trade-In Item 519,Trade-In,Golf,99.95,true
+547,Outdoors Bike & Skate Shop Item 547,Bike & Skate Shop, Outdoors ,99.95,true
+574,Outdoors Camping & Hiking Item 574,Camping & Hiking,Outdoors,99.95,true
+635,Outdoors Hunting & Shooting Item 635,Hunting & Shooting,Outdoors,99.95,true
+651,Outdoors Fishing Item 651,Fishing,Outdoors,99.95,true
+1073,Outdoors Indoor/Outdoor Games Item 1073,Indoor/Outdoor Games,Outdoors,99.95,true
+68,Outdoors Boating Item 68,Boating,Outdoors,99.00,true
+91,Outdoors Water Sports Item 91,Water Sports,Outdoors,99.00,true
+159,Fan Shop MLB Item 159,MLB,Fan Shop,99.00,true
+220,Fan Shop NFL Item 220,NFL,Fan Shop,99.00,true
+231,Fan Shop NHL Item 231,NHL,Fan Shop,99.00,true
+281,Fan Shop NBA Item 281,NBA,Fan Shop,99.00,true
+326,Fan Shop NCAA Item 326,NCAA,Fan Shop,99.00,true
+443,Fan Shop MLS Item 443,MLS,Fan Shop,99.00,true
+467,Fan Shop International Soccer Item 467,International Soccer,Fan Shop,99.00,true
+517,Fan Shop World Cup Shop Item 517,World Cup Shop,Fan Shop,99.00,true
+544,Fan Shop MLB Players Item 544,MLB Players,Fan Shop,99.00,true
+570,Fan Shop NFL Players Item 570,NFL Players,Fan Shop,99.00,true
+634,Team Sports Football Item 634, Football ,Team Sports,99.00,true
+976,Team Sports Soccer Item 976,Soccer,Team Sports,99.00,true
+1018,Team Sports Baseball & Softball Item 1018,Baseball & Softball,Team Sports,99.00,true
+1071,Team Sports Basketball Item 1071,Basketball,Team Sports,99.00,true
+295,Team Sports Lacrosse Item 295,Lacrosse,Team Sports,94.99,true
+475,Team Sports Tennis & Racquet Item 475,Tennis & Racquet,Team Sports,94.99,true
+1226,Team Sports Hockey Item 1226,Hockey,Team Sports,94.99,true
+63,Team Sports More Sports Item 63,More Sports,Team Sports,90.00,false
+66,Fitness Cardio Equipment Item 66,Cardio Equipment,Fitness,90.00,true
+67,Fitness Strength Training Item 67,Strength Training,Fitness,90.00,true
+73,Fitness Fitness Accessories Item 73,Fitness Accessories,Fitness,90.00,true
+78,Fitness Boxing & MMA Item 78,Boxing & MMA,Fitness,90.00,true
+211,Fitness Electronics Item 211,Electronics,Fitness,90.00,true
+217,Fitness Yoga & Pilates Item 217,Yoga & Pilates,Fitness,90.00,true
+219,Fitness Training by Sport Item 219,Training by Sport,Fitness,90.00,true
+538,Fitness As Seen on TV! Item 538,As Seen on TV!,Fitness,90.00,true
+542,Footwear Cleats Item 542,Cleats,Footwear,90.00,true
+543,Footwear Men's Footwear Item 543,Men's Footwear,Footwear,90.00,true
+551,Footwear Women's Footwear Item 551,Women's Footwear,Footwear,90.00,true
+556,Footwear Kids' Footwear Item 556,Kids' Footwear,Footwear,90.00,true
+563,Footwear Featured Shops Item 563,Featured Shops,Footwear,90.00,true
+568,Footwear Accessories Item 568,Accessories,Footwear,90.00,true
+569,Apparel Men's Apparel Item 569,Men's Apparel,Apparel,90.00,true
+579,Apparel Women's Apparel Item 579,Women's Apparel,Apparel,90.00,true
+603,Apparel Boys' Apparel Item 603,Boys' Apparel,Apparel,90.00,true
+606,Apparel Girls' Apparel Item 606,Girls' Apparel,Apparel,90.00,true
+627,Apparel Top Brands Item 627,Top Brands,Apparel,90.00,true
+630,Apparel Shop By Sport Item 630,Shop By Sport,Apparel,90.00,true
+757,Golf Men's Golf Clubs Item 757,Men's Golf Clubs,Golf,90.00,true
+1011,Golf Women's Golf Clubs Item 1011,Women's Golf Clubs,Golf,90.00,true
+1287,Golf Golf Apparel Item 1287,Golf Apparel,Golf,90.00,true
+1290,Golf Golf Shoes Item 1290,Golf Shoes,Golf,90.00,true
+1291,Golf Golf Bags & Carts Item 1291,Golf Bags & Carts,Golf,90.00,true
+1294,Golf Golf Gloves Item 1294,Golf Gloves,Golf,90.00,true
+1295,Golf Golf Balls Item 1295,Golf Balls,Golf,90.00,true
+1301,Golf Kids' Golf Clubs Item 1301,Kids' Golf Clubs,Golf,90.00,true
+1304,Golf Team Shop Item 1304,Team Shop,Golf,90.00,true
+1306,Golf Trade-In Item 1306,Trade-In,Golf,90.00,true
+1311,Outdoors Bike & Skate Shop Item 1311,Bike & Skate Shop,Outdoors,90.00,true
+1314,Outdoors Camping & Hiking Item 1314,Camping & Hiking,Outdoors,90.00,false
+1315,Outdoors Hunting & Shooting Item 1315,Hunting & Shooting,Outdoors,90.00,true
+1319,Outdoors Fishing Item 1319,Fishing,Outdoors,90.00,true
+1322,Outdoors Indoor/Outdoor Games Item 1322,Indoor/Outdoor Games,Outdoors,90.00,true
+40,Outdoors Boating Item 40,Boating,Outdoors,89.99,true
+41,Outdoors Water Sports Item 41,Water Sports,Outdoors,89.99,true
+50,Fan Shop MLB Item 50,MLB,Fan Shop,89.99,true
+216,Fan Shop NFL Item 216,NFL,Fan Shop,89.99,true
+227,Fan Shop NHL Item 227,NHL,Fan Shop,89.99,true
+269,Fan Shop NBA Item 269,NBA,Fan Shop,89.99,true
+280,Fan Shop NCAA Item 280,NCAA,Fan Shop,89.99,false
+285,Fan Shop MLS Item 285,MLS,Fan Shop,89.99,true
+288,Fan Shop International Soccer Item 288,International Soccer,Fan Shop,89.99,true
+291,Fan Shop World Cup Shop Item 291,World Cup Shop, Fan Shop ,89.99,true
+298,Fan Shop MLB Players Item 298,MLB Players,Fan Shop,89.99,true
+343,Fan Shop NFL Players Item 343,NFL Players,Fan Shop,89.99,true
+420,Team Sports Football Item 420,Football,Team Sports,89.99,true
+421,Team Sports Soccer Item 421,Soccer,Team Sports,89.99,true
+428,Team Sports Baseball & Softball Item 428,Baseball & Softball,Team Sports,89.99,true
+446,Team Sports Basketball Item 446,Basketball,Team Sports,89.99,true
+448,Team Sports Lacrosse Item 448,Lacrosse,Team Sports,89.99,true
+455,Team Sports Tennis & Racquet Item 455,Tennis & Racquet,Team Sports,89.99,true
+456,Team Sports Hockey Item 456,Hockey,Team Sports,89.99,true
+466,Team Sports More Sports Item 466,More Sports,Team Sports,89.99,true
+469,Fitness Cardio Equipment Item 469,Cardio Equipment,Fitness,89.99,true
+471,Fitness Strength Training Item 471,Strength Training,Fitness,89.99,true
+473,Fitness Fitness Accessories Item 473,Fitness Accessories,Fitness,89.99,true
+478,Fitness Boxing & MMA Item 478,Boxing & MMA,Fitness,89.99,true
+480,Fitness Electronics Item 480,Electronics,Fitness,89.99,true
+482,Fitness Yoga & Pilates Item 482,Yoga & Pilates,Fitness,89.99,true
+485,Fitness Training by Sport Item 485,Training by Sport,Fitness,89.99,true
+516,Fitness As Seen on TV! Item 516,As Seen on TV!,Fitness,89.99,true
+527,Footwear Cleats Item 527,Cleats,Footwear,89.99,true
+530,Footwear Men's Footwear Item 530,Men's Footwear,Footwear,89.99,true
+535,Footwear Women's Footwear Item 535,Women's Footwear,Footwear,89.99,true
+536,Footwear Kids' Footwear Item 536,Kids' Footwear,Footwear,89.99,true
+567,Footwear Featured Shops Item 567,Featured Shops,Footwear,89.99,true
+583,Footwear Accessories Item 583,Accessories,Footwear,89.99,true
+1120,Apparel Men's Apparel Item 1120,Men's Apparel,Apparel,89.99,true
+1126,Apparel Women's Apparel Item 1126,Women's Apparel,Apparel,89.99,true
+1131,Apparel Boys' Apparel Item 1131,Boys' Apparel,Apparel,89.99,true
+1134,Apparel Girls' Apparel Item 1134,Girls' Apparel,Apparel,89.99,true
+1135,Apparel Top Brands Item 1135,Top Brands, Apparel ,89.99,true
+1228,Apparel Shop By Sport Item 1228,Shop By Sport,Apparel,89.99,true
+1231,Golf Men's Golf Clubs Item 1231,Men's Golf Clubs,Golf,89.99,true
+1241,Golf Women's Golf Clubs Item 1241,Women's Golf Clubs,Golf,87.99,true
+597,Golf Golf Apparel Item 597,Golf Apparel,Golf,85.00,true
+621,Golf Golf Shoes Item 621,Golf Shoes,Golf,85.00,true
+1263,Golf Golf Bags & Carts Item 1263,Golf Bags & Carts,Golf,85.00,true
+1264,Golf Golf Gloves Item 1264,Golf Gloves,Golf,85.00,true
+1272,Golf Golf Balls Item 1272,Golf Balls,Golf,85.00,true
+1235,Golf Kids' Golf Clubs Item 1235,Kids' Golf Clubs,Golf,84.99,true
+359,Golf Team Shop Item 359,Team Shop,Golf,81.99,true
+558,Golf Trade-In Item 558,Trade-In,Golf,80.00,true
+764,Outdoors Bike & Skate Shop Item 764,Bike & Skate Shop,Outdoors,80.00,true
+766,Outdoors Camping & Hiking Item 766,Camping & Hiking,Outdoors,80.00,true
+767,Outdoors Hunting & Shooting Item 767,Hunting & Shooting,Outdoors,80.00,true
+61,Outdoors Fishing Item 61,Fishing,Outdoors,79.99,false
+107,Outdoors Indoor/Outdoor Games Item 107,Indoor/Outdoor Games,Outdoors,79.99,true
+120,Outdoors Boating Item 120,Boating,Outdoors,79.99,true
+238,Outdoors Water Sports Item 238,Water Sports,Outdoors,79.99,false
+255,Fan Shop MLB Item 255,MLB,Fan Shop,79.99,true
+274,Fan Shop NFL Item 274,NFL,Fan Shop,79.99,true
+293,Fan Shop NHL Item 293,NHL,Fan Shop,79.99,true
+302,Fan Shop NBA Item 302, NBA ,Fan Shop,79.99,true
+376,Fan Shop NCAA Item 376,NCAA,Fan Shop,79.99,true
+658,Fan Shop MLS Item 658,MLS,Fan Shop,79.99,true
+723,Fan Shop International Soccer Item 723,International Soccer,Fan Shop,79.99,true
+724,Fan Shop World Cup Shop Item 724,World Cup Shop,Fan Shop,79.99,true
+728,Fan Shop MLB Players Item 728,MLB Players,Fan Shop,79.99,true
+729,Fan Shop NFL Players Item 729,NFL Players,Fan Shop,79.99,true
+754,Team Sports Football Item 754,Football,Team Sports,79.99,true
+814,Team Sports Soccer Item 814,Soccer,Team Sports,79.99,true
+1021,Team Sports Baseball & Softball Item 1021,Baseball & Softball,Team Sports,79.99,true
+1252,Team Sports Basketball Item 1252,Basketball,Team Sports,79.99,true
+523,Team Sports Lacrosse Item 523,Lacrosse, Team Sports ,79.98,true
+577,Team Sports Tennis & Racquet Item 577,Tennis & Racquet,Team Sports,79.98,true
+1001,Team Sports Hockey Item 1001,Hockey,Team Sports,79.98,true
+486,Team Sports More Sports Item 486,More Sports,Team Sports,79.97,true
+1180,Fitness Cardio Equipment Item 1180,Cardio Equipment,Fitness,79.97,true
+362,Fitness Strength Training Item 362,Strength Training,Fitness,79.00,false
+775,Fitness Fitness Accessories Item 775,Fitness Accessories,Fitness,76.00,true
+632,Fitness Boxing & MMA Item 632,Boxing & MMA,Fitness,75.99,true
+633,Fitness Electronics Item 633,Electronics,Fitness,75.99,true
+64,Fitness Yoga & Pilates Item 64,Yoga & Pilates,Fitness,75.00,true
+214,Fitness Training by Sport Item 214,Training by Sport,Fitness,75.00,true
+540,Fitness As Seen on TV! Item 540,As Seen on TV!,Fitness,75.00,true
+565,Footwear Cleats Item 565,Cleats,Footwear,75.00,true
+1288,Footwear Men's Footwear Item 1288,Men's Footwear,Footwear,75.00,true
+1312,Footwear Women's Footwear Item 1312,Women's Footwear,Footwear,75.00,true
+1281,Footwear Kids' Footwear Item 1281,Kids' Footwear,Footwear,72.00,true
+132,Footwear Featured Shops Item 132,Featured Shops,Footwear,70.00,true
+173,Footwear Accessories Item 173,Accessories,Footwear,70.00,true
+602,Apparel Men's Apparel Item 602, Men's Apparel ,Apparel,70.00,true
+626,Apparel Women's Apparel Item 626,Women's Apparel,Apparel,70.00,true
+642,Apparel Boys' Apparel Item 642,Boys' Apparel,Apparel,70.00,true
+769,Apparel Girls' Apparel Item 769,Girls' Apparel,Apparel,70.00,true
+1081,Apparel Top Brands Item 1081,Top Brands,Apparel,70.00,true
+1171,Apparel Shop By Sport Item 1171,Shop By Sport,Apparel,70.00,true
+1297,Golf Men's Golf Clubs Item 1297,Men's Golf Clubs,Golf,70.00,true
+1305,Golf Women's Golf Clubs Item 1305,Women's Golf Clubs,Golf,70.00,true
+1308,Golf Golf Apparel Item 1308,Golf Apparel,Golf,70.00,true
+1328,Golf Golf Shoes Item 1328,Golf Shoes,Golf,70.00,true
+1363,Golf Golf Bags & Carts Item 1363,Golf Bags & Carts,Golf,70.00,true
+88,Golf Golf Gloves Item 88,Golf Gloves,Golf,69.99,true
+144,Golf Golf Balls Item 144,Golf Balls,Golf,69.99,true
+155,Golf Kids' Golf Clubs Item 155,Kids' Golf Clubs,Golf,69.99,true
+175,Golf Team Shop Item 175, Team Shop ,Golf,69.99,true
+191,Golf Trade-In Item 191,Trade-In,Golf,69.99,true
+200,Outdoors Bike & Skate Shop Item 200,Bike & Skate Shop,Outdoors,69.99,true
+208,Outdoors Camping & Hiking Item 208,Camping & Hiking,Outdoors,69.99,true
+316,Outdoors Hunting & Shooting Item 316,Hunting & Shooting,Outdoors,69.99,true
+325,Outdoors Fishing Item 325,Fishing,Outdoors,69.99,true
+505,Outdoors Indoor/Outdoor Games Item 505,Indoor/Outdoor Games,Outdoors,69.99,true
+507,Outdoors Boating Item 507,Boating,Outdoors,69.99,true
+1000,Outdoors Water Sports Item 1000,Water Sports,Outdoors,69.99,true
+1002,Fan Shop MLB Item 1002,MLB,Fan Shop,69.99,true
+1008,Fan Shop NFL Item 1008,NFL,Fan Shop,69.99,true
+1016,Fan Shop NHL Item 1016,NHL,Fan Shop,69.99,true
+1233,Fan Shop NBA Item 1233,NBA,Fan Shop,69.99,true
+1260,Fan Shop NCAA Item 1260,NCAA,Fan Shop,69.99,true
+1377,Fan Shop MLS Item 1377,MLS,Fan Shop,69.97,true
+682,Fan Shop International Soccer Item 682,International Soccer,Fan Shop,68.00,true
+353,Fan Shop World Cup Shop Item 353,World Cup Shop,Fan Shop,65.00,true
+549,Fan Shop MLB Players Item 549,MLB Players,Fan Shop,65.00,true
+765,Fan Shop NFL Players Item 765,NFL Players,Fan Shop,65.00,true
+1196,Team Sports Football Item 1196,Football,Team Sports,65.00,true
+395,Team Sports Soccer Item 395,Soccer,Team Sports,64.99,true
+1240,Team Sports Baseball & Softball Item 1240,Baseball & Softball, Team Sports ,63.99,true
+1249,Team Sports Basketball Item 1249,Basketball,Team Sports,63.99,true
+1262,Team Sports Lacrosse Item 1262,Lacrosse,Team Sports,63.99,true
+768,Team Sports Tennis & Racquet Item 768,Tennis & Racquet,Team Sports,63.00,true
+352,Team Sports Hockey Item 352,Hockey,Team Sports,60.00,true
+1143,Team Sports More Sports Item 1143,More Sports,Team Sports,60.00,true
+1144,Fitness Cardio Equipment Item 1144,Cardio Equipment,Fitness,60.00,true
+1145,Fitness Strength Training Item 1145,Strength Training,Fitness,60.00,true
+1146,Fitness Fitness Accessories Item 1146,Fitness Accessories,Fitness,60.00,true
+1147,Fitness Boxing & MMA Item 1147,Boxing & MMA,Fitness,60.00,true
+1148,Fitness Electronics Item 1148,Electronics,Fitness,60.00,true
+1149,Fitness Yoga & Pilates Item 1149,Yoga & Pilates,Fitness,60.00,true
+1150,Fitness Training by Sport Item 1150,Training by Sport,Fitness,60.00,true
+1151,Fitness As Seen on TV! Item 1151,As Seen on TV!,Fitness,60.00,true
+1152,Footwear Cleats Item 1152,Cleats,Footwear,60.00,true
+1335,Footwear Men's Footwear Item 1335,Men's Footwear,Footwear,60.00,true
+1345,Footwear Women's Footwear Item 1345,Women's Footwear,Footwear,60.00,true
+1354,Footwear Kids' Footwear Item 1354,Kids' Footwear,Footwear,60.00,true
+52,Footwear Featured Shops Item 52,Featured Shops,Footwear,59.99,true
+81,Footwear Accessories Item 81,Accessories,Footwear,59.99,true
+82,Apparel Men's Apparel Item 82,Men's Apparel,Apparel,59.99,true
+152,Apparel Women's Apparel Item 152,Women's Apparel,Apparel,59.99,true
+402,Apparel Boys' Apparel Item 402,Boys' Apparel,Apparel,59.99,true
+406,Apparel Girls' Apparel Item 406,Girls' Apparel,Apparel,59.99,true
+429,Apparel Top Brands Item 429,Top Brands,Apparel,59.99,true
+435,Apparel Shop By Sport Item 435,Shop By Sport,Apparel,59.99,true
+438,Golf Men's Golf Clubs Item 438,Men's Golf Clubs,Golf,59.99,true
+460,Golf Women's Golf Clubs Item 460,Women's Golf Clubs,Golf,59.99,true
+464,Golf Golf Apparel Item 464,Golf Apparel,Golf,59.99,true
+492,Golf Golf Shoes Item 492,Golf Shoes,Golf,59.99,true
+496,Golf Golf Bags & Carts Item 496,Golf Bags & Carts,Golf,59.99,true
+497,Golf Golf Gloves Item 497,Golf Gloves,Golf,59.99,true
+499,Golf Golf Balls Item 499,Golf Balls,Golf,59.99,true
+501,Golf Kids' Golf Clubs Item 501,Kids' Golf Clubs,Golf,59.99,true
+503,Golf Team Shop Item 503,Team Shop,Golf,59.99,true
+504,Golf Trade-In Item 504,Trade-In,Golf,59.99,true
+506,Outdoors Bike & Skate Shop Item 506,Bike & Skate Shop,Outdoors,59.99,true
+509,Outdoors Camping & Hiking Item 509,Camping & Hiking,Outdoors,59.99,true
+512,Outdoors Hunting & Shooting Item 512,Hunting & Shooting,Outdoors,59.99,true
+561,Outdoors Fishing Item 561,Fishing,Outdoors,59.99,true
+586,Outdoors Indoor/Outdoor Games Item 586,Indoor/Outdoor Games,Outdoors,59.99,true
+588,Outdoors Boating Item 588,Boating,Outdoors,59.99,true
+589,Outdoors Water Sports Item 589,Water Sports,Outdoors,59.99,true
+610,Fan Shop MLB Item 610,MLB,Fan Shop,59.99,true
+612,Fan Shop NFL Item 612,NFL,Fan Shop,59.99,true
+613,Fan Shop NHL Item 613,NHL,Fan Shop,59.99,true
+739,Fan Shop NBA Item 739,NBA,Fan Shop,59.99,true
+778,Fan Shop NCAA Item 778,NCAA,Fan Shop,59.99,true
+779,Fan Shop MLS Item 779, MLS ,Fan Shop,59.99,true
+1324,Fan Shop International Soccer Item 1324,International Soccer,Fan Shop,59.99,true
+1325,Fan Shop World Cup Shop Item 1325,World Cup Shop,Fan Shop,59.99,true
+38,Fan Shop MLB Players Item 38,MLB Players,Fan Shop,59.98,true
+62,Fan Shop NFL Players Item 62,NFL Players,Fan Shop,59.98,true
+87,Team Sports Football Item 87,Football,Team Sports,59.98,true
+110,Team Sports Soccer Item 110,Soccer,Team Sports,59.98,true
+134,Team Sports Baseball & Softball Item 134, Baseball & Softball ,Team Sports,59.98,true
+158,Team Sports Basketball Item 158,Basketball,Team Sports,59.98,true
+182,Team Sports Lacrosse Item 182, Lacrosse ,Team Sports,59.98,true
+207,Team Sports Tennis & Racquet Item 207,Tennis & Racquet,Team Sports,59.98,true
+999,Team Sports Hockey Item 999,Hockey,Team Sports,59.98,true
+1119,Team Sports More Sports Item 1119,More Sports,Team Sports,59.98,true
+477,Fitness Cardio Equipment Item 477,Cardio Equipment,Fitness,59.97,true
+1329,Fitness Strength Training Item 1329,Strength Training,Fitness,59.97,true
+345,Fitness Fitness Accessories Item 345,Fitness Accessories,Fitness,59.95,true
+763,Fitness Boxing & MMA Item 763,Boxing & MMA,Fitness,58.50,true
+1246,Fitness Electronics Item 1246,Electronics,Fitness,55.99,true
+1259,Fitness Yoga & Pilates Item 1259,Yoga & Pilates,Fitness,55.99,true
+370,Fitness Training by Sport Item 370,Training by Sport,Fitness,55.00,true
+1303,Fitness As Seen on TV! Item 1303,As Seen on TV!,Fitness,55.00,true
+58,Footwear Cleats Item 58,Cleats,Footwear,54.99,true
+169,Footwear Men's Footwear Item 169,Men's Footwear,Footwear,54.99,true
+434,Footwear Women's Footwear Item 434,Women's Footwear,Footwear,54.99,true
+494,Footwear Kids' Footwear Item 494,Kids' Footwear,Footwear,54.99,true
+498,Footwear Featured Shops Item 498,Featured Shops,Footwear,54.99,true
+502,Footwear Accessories Item 502,Accessories,Footwear,54.99,true
+510,Apparel Men's Apparel Item 510,Men's Apparel,Apparel,54.99,true
+640,Apparel Women's Apparel Item 640,Women's Apparel,Apparel,54.99,true
+1079,Apparel Boys' Apparel Item 1079,Boys' Apparel,Apparel,54.99,true
+1214,Apparel Girls' Apparel Item 1214,Girls' Apparel,Apparel,54.99,true
+1250,Apparel Top Brands Item 1250,Top Brands,Apparel,54.99,true
+286,Apparel Shop By Sport Item 286,Shop By Sport,Apparel,54.97,true
+470,Golf Men's Golf Clubs Item 470,Men's Golf Clubs,Golf,54.97,true
+528,Golf Women's Golf Clubs Item 528,Women's Golf Clubs,Golf,54.97,true
+585,Golf Golf Apparel Item 585,Golf Apparel,Golf,54.97,true
+1127,Golf Golf Shoes Item 1127,Golf Shoes,Golf,54.97,false
+608,Golf Golf Bags & Carts Item 608,Golf Bags & Carts,Golf,51.99,true
+854,Golf Golf Gloves Item 854,Golf Gloves,Golf,51.99,true
+856,Golf Golf Balls Item 856,Golf Balls,Golf,51.99,true
+858,Golf Kids' Golf Clubs Item 858,Kids' Golf Clubs,Golf,51.99,true
+860,Golf Team Shop Item 860,Team Shop,Golf,51.99,true
+861,Golf Trade-In Item 861,Trade-In,Golf,51.99,true
+1244,Outdoors Bike & Skate Shop Item 1244,Bike & Skate Shop,Outdoors,51.99,true
+1254,Outdoors Camping & Hiking Item 1254,Camping & Hiking,Outdoors,51.99,true
+46,Outdoors Hunting & Shooting Item 46,Hunting & Shooting,Outdoors,50.00,true
+364,Outdoors Fishing Item 364,Fishing,Outdoors,50.00,true
+539,Outdoors Indoor/Outdoor Games Item 539,Indoor/Outdoor Games,Outdoors,50.00,true
+607,Outdoors Boating Item 607,Boating,Outdoors,50.00,true
+631,Outdoors Water Sports Item 631,Water Sports,Outdoors,50.00,true
+1166,Fan Shop MLB Item 1166,MLB,Fan Shop,50.00,true
+1300,Fan Shop NFL Item 1300,NFL,Fan Shop,50.00,true
+1338,Fan Shop NHL Item 1338,NHL,Fan Shop,50.00,true
+1343,Fan Shop NBA Item 1343,NBA,Fan Shop,50.00,true
+1344,Fan Shop NCAA Item 1344,NCAA,Fan Shop,50.00,true
+1348,Fan Shop MLS Item 1348,MLS,Fan Shop,50.00,true
+1350,Fan Shop International Soccer Item 1350, International Soccer ,Fan Shop,50.00,true
+366,Fan Shop World Cup Shop Item 366,World Cup Shop,Fan Shop,49.99,true
+412,Fan Shop MLB Players Item 412,MLB Players,Fan Shop,49.99,true
+659,Fan Shop NFL Players Item 659,NFL Players,Fan Shop,49.99,false
+748,Team Sports Football Item 748,Football,Team Sports,49.99,false
+749,Team Sports Soccer Item 749,Soccer,Team Sports,49.99,true
+807,Team Sports Baseball & Softball Item 807,Baseball & Softball,Team Sports,49.99,true
+816,Team Sports Basketball Item 816,Basketball,Team Sports,49.99,true
+1044,Team Sports Lacrosse Item 1044,Lacrosse,Team Sports,49.99,true
+1256,Team Sports Tennis & Racquet Item 1256,Tennis & Racquet,Team Sports,49.99,true
+481,Team Sports Hockey Item 481,Hockey,Team Sports,49.98,true
+1051,Team Sports More Sports Item 1051,More Sports,Team Sports,49.98,true
+1059,Fitness Cardio Equipment Item 1059,Cardio Equipment,Fitness,49.98,true
+1103,Fitness Strength Training Item 1103,Strength Training,Fitness,49.98,true
+1114,Fitness Fitness Accessories Item 1114,Fitness Accessories,Fitness,49.98,true
+1139,Fitness Boxing & MMA Item 1139,Boxing & MMA,Fitness,49.98,true
+853,Fitness Electronics Item 853,Electronics,Fitness,47.99,true
+855,Fitness Yoga & Pilates Item 855,Yoga & Pilates,Fitness,47.99,true
+857,Fitness Training by Sport Item 857,Training by Sport,Fitness,47.99,true
+859,Fitness As Seen on TV! Item 859,As Seen on TV!,Fitness,47.99,true
+194,Footwear Cleats Item 194,Cleats,Footwear,45.00,true
+201,Footwear Men's Footwear Item 201,Men's Footwear,Footwear,45.00,true
+372,Footwear Women's Footwear Item 372,Women's Footwear, Footwear ,45.00,true
+79,Footwear Kids' Footwear Item 79,Kids' Footwear,Footwear,44.99,true
+153,Footwear Featured Shops Item 153,Featured Shops,Footwear,44.99,true
+198,Footwear Accessories Item 198, Accessories ,Footwear,44.99,true
+304,Apparel Men's Apparel Item 304,Men's Apparel,Apparel,44.99,true
+307,Apparel Women's Apparel Item 307,Women's Apparel,Apparel,44.99,true
+315,Apparel Boys' Apparel Item 315,Boys' Apparel,Apparel,44.99,true
+324,Apparel Girls' Apparel Item 324,Girls' Apparel,Apparel,44.99,true
+387,Apparel Top Brands Item 387,Top Brands,Apparel,44.99,true
+390,Apparel Shop By Sport Item 390,Shop By Sport,Apparel,44.99,true
+432,Golf Men's Golf Clubs Item 432,Men's Golf Clubs,Golf,44.99,true
+493,Golf Women's Golf Clubs Item 493,Women's Golf Clubs,Golf,44.99,true
+560,Golf Golf Apparel Item 560,Golf Apparel,Golf,44.99,true
+1181,Golf Golf Shoes Item 1181,Golf Shoes,Golf,44.99,true
+1257,Golf Golf Bags & Carts Item 1257,Golf Bags & Carts,Golf,44.99,true
+1323,Golf Golf Gloves Item 1323,Golf Gloves,Golf,44.99,true
+1056,Golf Golf Balls Item 1056,Golf Balls,Golf,44.98,true
+1109,Golf Kids' Golf Clubs Item 1109,Kids' Golf Clubs,Golf,44.98,true
+367,Golf Team Shop Item 367,Team Shop,Golf,40.00,false
+657,Golf Trade-In Item 657,Trade-In,Golf,40.00,true
+70,Outdoors Bike & Skate Shop Item 70,Bike & Skate Shop,Outdoors,39.99,true
+92,Outdoors Camping & Hiking Item 92,Camping & Hiking,Outdoors,39.99,true
+148,Outdoors Hunting & Shooting Item 148,Hunting & Shooting,Outdoors,39.99,true
+180,Outdoors Fishing Item 180,Fishing,Outdoors,39.99,true
+196,Outdoors Indoor/Outdoor Games Item 196,Indoor/Outdoor Games,Outdoors,39.99,true
+223,Outdoors Boating Item 223,Boating,Outdoors,39.99,true
+409,Outdoors Water Sports Item 409,Water Sports,Outdoors,39.99,true
+410,Fan Shop MLB Item 410,MLB,Fan Shop,39.99,true
+546,Fan Shop NFL Item 546,NFL,Fan Shop,39.99,true
+572,Fan Shop NHL Item 572, NHL ,Fan Shop,39.99,true
+609,Fan Shop NBA Item 609,NBA,Fan Shop,39.99,true
+664,Fan Shop NCAA Item 664,NCAA,Fan Shop,39.99,true
+808,Fan Shop MLS Item 808,MLS,Fan Shop,39.99,true
+891,Fan Shop International Soccer Item 891,International Soccer,Fan Shop,39.99,true
+1010,Fan Shop World Cup Shop Item 1010,World Cup Shop,Fan Shop,39.99,true
+1043,Fan Shop MLB Players Item 1043,MLB Players,Fan Shop,39.99,true
+1066,Fan Shop NFL Players Item 1066,NFL Players,Fan Shop,39.99,true
+1075,Team Sports Football Item 1075,Football,Team Sports,39.99,true
+1243,Team Sports Soccer Item 1243,Soccer,Team Sports,39.99,true
+1292,Team Sports Baseball & Softball Item 1292,Baseball & Softball,Team Sports,39.99,true
+1317,Team Sports Basketball Item 1317,Basketball,Team Sports,39.99,true
+368,Team Sports Lacrosse Item 368,Lacrosse,Team Sports,38.00,false
+371,Team Sports Tennis & Racquet Item 371,Tennis & Racquet,Team Sports,38.00,true
+351,Team Sports Hockey Item 351,Hockey,Team Sports,36.99,true
+354,Team Sports More Sports Item 354,More Sports,Team Sports,36.99,true
+74,Fitness Cardio Equipment Item 74,Cardio Equipment,Fitness,34.99,true
+146,Fitness Strength Training Item 146,Strength Training,Fitness,34.99,true
+177,Fitness Fitness Accessories Item 177,Fitness Accessories,Fitness,34.99,true
+193,Fitness Boxing & MMA Item 193,Boxing & MMA,Fitness,34.99,true
+203,Fitness Electronics Item 203,Electronics,Fitness,34.99,true
+249,Fitness Yoga & Pilates Item 249,Yoga & Pilates,Fitness,34.99,false
+272,Fitness Training by Sport Item 272,Training by Sport,Fitness,34.99,true
+303,Fitness As Seen on TV! Item 303,As Seen on TV!,Fitness,34.99,false
+306,Footwear Cleats Item 306,Cleats,Footwear,34.99,true
+314,Footwear Men's Footwear Item 314, Men's Footwear ,Footwear,34.99,true
+317,Footwear Women's Footwear Item 317,Women's Footwear,Footwear,34.99,true
+322,Footwear Kids' Footwear Item 322,Kids' Footwear,Footwear,34.99,true
+323,Footwear Featured Shops Item 323,Featured Shops,Footwear,34.99,true
+381,Footwear Accessories Item 381,Accessories,Footwear,34.99,true
+389,Apparel Men's Apparel Item 389,Men's Apparel,Apparel,34.99,true
+424,Apparel Women's Apparel Item 424,Women's Apparel,Apparel,34.99,true
+491,Apparel Boys' Apparel Item 491,Boys' Apparel,Apparel,34.99,true
+552,Apparel Girls' Apparel Item 552,Girls' Apparel,Apparel,34.99,true
+581,Apparel Top Brands Item 581,Top Brands,Apparel,34.99,true
+800,Apparel Shop By Sport Item 800,Shop By Sport,Apparel,34.99,true
+905,Golf Men's Golf Clubs Item 905,Men's Golf Clubs,Golf,34.99,true
+909,Golf Women's Golf Clubs Item 909,Women's Golf Clubs,Golf,34.99,true
+913,Golf Golf Apparel Item 913,Golf Apparel,Golf,34.99,true
+946,Golf Golf Shoes Item 946,Golf Shoes,Golf,34.99,true
+1025,Golf Golf Bags & Carts Item 1025,Golf Bags & Carts,Golf,34.99,true
+1039,Golf Golf Gloves Item 1039,Golf Gloves,Golf,34.99,true
+1064,Golf Golf Balls Item 1064,Golf Balls,Golf,34.99,true
+1084,Golf Kids' Golf Clubs Item 1084,Kids' Golf Clubs,Golf,34.99,true
+1117,Golf Team Shop Item 1117,Team Shop,Golf,34.99,true
+1255,Golf Trade-In Item 1255,Trade-In,Golf,34.99,true
+1258,Outdoors Bike & Skate Shop Item 1258,Bike & Skate Shop,Outdoors,34.99,true
+1320,Outdoors Camping & Hiking Item 1320,Camping & Hiking,Outdoors,34.99,true
+1188,Outdoors Hunting & Shooting Item 1188,Hunting & Shooting,Outdoors,34.97,true
+151,Outdoors Fishing Item 151,Fishing,Outdoors,34.00,true
+358,Outdoors Indoor/Outdoor Games Item 358,Indoor/Outdoor Games,Outdoors,34.00,true
+361,Outdoors Boating Item 361,Boating,Outdoors,34.00,true
+1094,Outdoors Water Sports Item 1094,Water Sports,Outdoors,34.00,true
+1163,Fan Shop MLB Item 1163,MLB, Fan Shop ,34.00,true
+1164,Fan Shop NFL Item 1164,NFL,Fan Shop,34.00,true
+1165,Fan Shop NHL Item 1165,NHL,Fan Shop,34.00,true
+1378,Fan Shop NBA Item 1378,NBA,Fan Shop,34.00,true
+365,Fan Shop NCAA Item 365,NCAA,Fan Shop,32.99,true
+205,Fan Shop MLS Item 205,MLS,Fan Shop,32.00,true
+532,Fan Shop International Soccer Item 532,International Soccer,Fan Shop,32.00,true
+1174,Fan Shop World Cup Shop Item 1174,World Cup Shop,Fan Shop,32.00,true
+1279,Fan Shop MLB Players Item 1279,MLB Players,Fan Shop,32.00,true
+1365,Fan Shop NFL Players Item 1365,NFL Players,Fan Shop,32.00,false
+1379,Team Sports Football Item 1379,Football,Team Sports,32.00,true
+309,Team Sports Soccer Item 309,Soccer,Team Sports,31.99,true
+313,Team Sports Baseball & Softball Item 313,Baseball & Softball,Team Sports,31.99,true
+319,Team Sports Basketball Item 319,Basketball,Team Sports,31.99,true
+321,Team Sports Lacrosse Item 321, Lacrosse ,Team Sports,31.99,true
+397,Team Sports Tennis & Racquet Item 397,Tennis & Racquet,Team Sports,31.99,true
+862,Team Sports Hockey Item 862,Hockey,Team Sports,31.99,true
+863,Team Sports More Sports Item 863,More Sports,Team Sports,31.99,true
+864,Fitness Cardio Equipment Item 864,Cardio Equipment,Fitness,31.99,true
+865,Fitness Strength Training Item 865,Strength Training,Fitness,31.99,true
+-1,Invalid Negative Price Item,Football,Team Sports,-10.00,false
+99999,Invalid Zero Price Item,Soccer,Team Sports,0.00,false
