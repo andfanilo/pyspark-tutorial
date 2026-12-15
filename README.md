@@ -2,7 +2,7 @@
 
 Projet local PySpark en architecture médaillon pour le **Master 2 SISE de l'Université Lyon 2 — TD 2 (Spark)**, structuré en projet Python `uv` avec `pytest` pour VS Code.
 
-Suivez les consignes complètes dans le [tutoriel Spark](https://andfanilo.com/lyon2/spark/).
+Suivez les consignes complètes dans le [tutoriel Spark](https://andfanilo.com/fr/lyon2/spark).
 
 ## Prérequis
 

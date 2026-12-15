@@ -60,9 +60,14 @@ def build_silver_product_performance(
     """Mini-Silver (SparkSQL) : combine l'intérêt clickstream et les commandes nettoyées.
 
     Agrège l'intérêt Mini-Bronze par ``product_id`` (``total_views``,
-    ``total_carts``) et les commandes nettoyées/dédupliquées par ``product_id``
+    ``total_carts``) et les commandes nettoyées par ``product_id``
     (``completed_units``, ``returned_units``, ``net_revenue`` des commandes
-    complétées), les combine par un **FULL OUTER JOIN** sur ``product_id`` pour
+    complétées). Nettoie les commandes comme dans ``05_phase2_silver_pipeline`` :
+    les filtre, les déduplique sur ``order_id`` après les filtres, et ne garde
+    que les commandes dont le ``customer_id`` (après ``trim``) existe dans
+    ``customers.csv`` (INNER JOIN).
+
+    Combine les deux agrégats par un **FULL OUTER JOIN** sur ``product_id`` pour
     conserver les produits avec clics seuls ou commandes seules, fait un INNER
     JOIN sur ``products.csv`` nettoyé, et complète les métriques manquantes par 0.
 

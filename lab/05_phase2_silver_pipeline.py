@@ -91,13 +91,15 @@ def _step4_clean_and_enrich_orders(
     """Étape 4 : Déduplique, valide et enrichit les commandes par INNER JOIN.
 
     Règles :
-    - Dédupliquer sur ``order_id``.
+    - Appliquer ``trim`` sur ``order_id`` et ``customer_id``.
     - Normaliser ``status`` (trim + minuscules) et ne garder que :data:`VALID_ORDER_STATUSES`.
     - Garder ``quantity > 0`` et ``unit_price > 0`` (en conservant ``unit_price``
       issu de ``orders.jsonl`` — ne PAS l'écraser avec ``products.csv``).
     - Remplacer ``discount_pct`` nul par ``0.0`` et garder ``0.0 <= discount_pct <= 0.9``.
     - Parser ``order_timestamp`` en ``order_ts`` (``timestamp``) et
       ``order_date`` (``date``) avec ``TRY_TO_TIMESTAMP`` ; exclure les valeurs nulles.
+    - Dédupliquer sur ``order_id`` seulement après le nettoyage et les filtres,
+      pour qu'une copie corrompue d'une commande ne remplace jamais sa copie valide.
     - Faire un **INNER JOIN** avec ``silver_customers_df`` et ``clean_products_df``.
     - Calculer ``net_amount = round(quantity * unit_price * (1.0 - discount_pct), 2)``.
 

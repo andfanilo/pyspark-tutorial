@@ -45,6 +45,8 @@ def compare_ml_models(
 
     Écrit une table Plain Parquet dans ``Path(output_dir) / "model_comparison"``
     avec les colonnes ``["model_name", "roc_auc", "pr_auc", "accuracy"]``.
+    ``model_name`` vaut exactement ``"LogisticRegression"`` ou
+    ``"RandomForestClassifier"``.
 
     Args:
         spark: SparkSession active.
@@ -53,6 +55,7 @@ def compare_ml_models(
         seed: Graine aléatoire pour le découpage et les classifieurs.
 
     Returns:
-        Liste de dictionnaires de résultats triés par ``roc_auc`` décroissant.
+        Liste de dictionnaires de résultats avec les clés ``model_name``,
+        ``roc_auc``, ``pr_auc`` et ``accuracy``, triés par ``roc_auc`` décroissant.
     """
     raise NotImplementedError("À FAIRE : implémenter compare_ml_models")

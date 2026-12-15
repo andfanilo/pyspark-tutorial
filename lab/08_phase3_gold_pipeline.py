@@ -143,10 +143,7 @@ def main() -> None:
         help="Remplace le dossier Parquet Silver en entrée.",
     )
     parser.add_argument(
-        "--output",
-        type=Path,
-        default=None,
-        help="Remplace le dossier de sortie Gold.",
+        "--output", type=Path, default=None, help="Remplace le dossier de sortie Gold."
     )
     args = parser.parse_args()
 

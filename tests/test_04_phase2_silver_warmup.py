@@ -67,3 +67,44 @@ def test_warmup_revenue_by_department_sql(
     revenues = [r["gross_revenue"] for r in rows]
     assert revenues == sorted(revenues, reverse=True)
     assert all(r["gross_revenue"] > 0 and r["order_count"] > 0 for r in rows)
+
+
+def test_warmup_revenue_by_department_sql_rules(
+    spark: SparkSession,
+    load_lab,
+) -> None:
+    mod = load_lab("04_phase2_silver_warmup")
+    products = spark.createDataFrame(
+        [
+            ("1", "Ball", "Balls", " Sports ", "99.0"),
+            ("2", "Novel", "Fiction", "Books", "7.0"),
+            ("3", "Free sample", "Samples", "Promo", "0.0"),
+        ],
+        [
+            "product_id",
+            "product_name",
+            "category_name",
+            "department_name",
+            "unit_price",
+        ],
+    )
+    orders = spark.createDataFrame(
+        [
+            ("O1", 1, 2, 10.0, " Completed "),
+            ("O2", 1, 1, 0.333, "completed"),
+            ("O3", 2, 1, 5.25, "completed"),
+            ("O4", 2, 3, 1.0, "COMPLETED"),
+            ("O5", 1, 1, 100.0, "cancelled"),
+            ("O6", 1, 0, 10.0, "completed"),
+            ("O7", 2, 1, -3.0, "completed"),
+            ("O8", 3, 1, 50.0, "completed"),
+        ],
+        ["order_id", "product_id", "quantity", "unit_price", "status"],
+    )
+    res = mod.revenue_by_department_sql(spark, orders, products)
+
+    # Le chiffre d'affaires utilise le unit_price de la commande, pas celui du
+    # catalogue ; les commandes annulées, à quantité nulle, à prix négatif ou
+    # sur un produit écarté sont exclues.
+    rows = [tuple(r) for r in res.collect()]
+    assert rows == [("Sports", 20.33, 2), ("Books", 8.25, 2)]
